@@ -612,7 +612,7 @@ function gradientSection() {
 }
 
 /** /material/: packrafts (pestaña «Packrafts») y resto del equipo (pestaña «Material»), con filtros en /js/material.js. */
-function materialPage(data, t, site) {
+export function materialPage(data, t, site) {
   const { boats = [], gear = [] } = data;
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   const kg = (g) => (g >= 1000 ? `${String(Math.round(g / 100) / 10).replace('.', ',')} kg` : `${g} g`);
@@ -626,18 +626,27 @@ function materialPage(data, t, site) {
       ${b.owners?.length ? `<p class="muted">Lo tienen: ${b.owners.map((o) => `<a href="/companeros/${encodeURIComponent(o.id)}/">${esc(o.name)}</a>`).join(', ')}</p>` : ''}
       <p class="src-foot">${b.tramos ? `<span>🛶 Usado en <b>${b.tramos}</b> ${b.tramos === 1 ? 'tramo' : 'tramos'}</span>` : '<span></span>'}<span>${b.blog ? `<a href="${esc(b.blog)}" target="_blank" rel="noopener">📖 En el blog</a> ` : ''}${b.web ? `<a href="${esc(b.web)}" target="_blank" rel="noopener">${esc(host(b.web))} ↗</a>` : ''}</span></p>
     </article>`;
-  const gearCard = (g) => `<article class="src-card mat-card" id="${esc(g.id)}" data-kind="gear" data-cat="${esc(g.cat)}" data-brand="${esc(g.brand || '')}" data-use="${esc(g.use || '')}" data-used="${g.used ? 1 : 0}" data-list="${esc(g.list || '')}" data-price="${g.price ?? ''}" data-weight="${g.weight ?? ''}" data-rating="${g.rating ?? ''}" data-qty="${g.qty ?? 1}" data-order="${g.order}">
-      ${g.image ? `<img class="mat-img" src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
-      <h3>${esc([g.brand, g.name].filter(Boolean).join(' '))}${g.size ? ` <small>${esc(g.size)}</small>` : ''}</h3>
-      ${g.key ? `<p>${esc(g.key)}</p>` : ''}
-      <p class="src-chips">${[g.used && chip('⭐ Lo usamos', 'flow'), chip(esc(g.cat)), g.sub && chip(esc(g.sub)), g.use && chip(esc(g.use)), g.level && chip(esc(g.level)), g.weight && chip(`⚖️ ${kg(g.weight)}`), g.volume && chip(esc(g.volume)), g.season && chip(esc(g.season)), g.price && chip(`≈ ${eur(g.price)}`), g.rating && chip('★'.repeat(Math.round(g.rating)))].filter(Boolean).join('')}</p>
-      ${g.pros || g.cons ? `<p class="mat-pc">${g.pros ? `<span>👍 ${esc(g.pros)}</span>` : ''}${g.cons ? `<span>👎 ${esc(g.cons)}</span>` : ''}</p>` : ''}
-      <p class="src-foot"><span>${g.blog ? `<a href="${esc(g.blog)}" target="_blank" rel="noopener">📖 En el blog</a>` : ''}</span><span>${g.buy ? `<a href="${esc(g.buy)}" target="_blank" rel="noopener${g.affiliate ? ' sponsored' : ''}">${esc(g.shop || host(g.buy))} ↗</a>` : g.maker ? `<a href="${esc(g.maker)}" target="_blank" rel="noopener">${esc(host(g.maker))} ↗</a>` : ''}${g.affiliate ? ' <small title="Enlace con código de descuento o de afiliado">· afiliado</small>' : ''}</span></p>
-    </article>`;
+  // Equipo: una línea por pieza. Peso y precio son los de todas las unidades, para que las columnas sumen.
+  const sum = (list, k) => list.reduce((t, g) => t + (g[k] || 0) * (g.qty || 1), 0);
+  const totals = (list) => [sum(list, 'weight') && kg(sum(list, 'weight')), sum(list, 'price') && eur(sum(list, 'price'))].filter(Boolean).join(' · ');
+  const gearRow = (g) => {
+    const href = g.buy || g.maker, what = [g.brand, g.model].filter(Boolean).join(' '), q = g.qty || 1;
+    const link = (html) => (href ? `<a href="${esc(href)}" target="_blank" rel="noopener${g.affiliate ? ' sponsored' : ''}" title="${esc(g.shop || host(href))}">${html}</a>` : html);
+    const extra = [g.size, g.volume].filter(Boolean).join(' · ');
+    return `<li class="mat-row" id="${esc(g.id)}" data-list="${esc(g.list || '')}" data-price="${g.price ? g.price * q : ''}" data-weight="${g.weight ? g.weight * q : ''}" data-order="${g.order}">
+          <div><b>${what ? esc(g.name) : link(esc(g.name))}</b>${q > 1 ? ` <span class="mat-q">× ${q}</span>` : ''}${what ? ` <span translate="no">${link(esc(what))}</span>` : ''}${extra ? ` <small>${esc(extra)}</small>` : ''}${g.affiliate ? ' <small>afiliado</small>' : ''}${[g.key, g.pros && `👍 ${g.pros}`, g.cons && `👎 ${g.cons}`].filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('')}</div>
+          <span class="mat-n">${g.weight ? kg(g.weight * q) : '–'}</span><span class="mat-n">${g.price ? eur(g.price * q) : '–'}</span></li>`;
+  };
   const types = [...new Set(boats.map((b) => b.type).filter(Boolean))];
   const cats = [...new Set(gear.map((g) => g.cat))];
-  const uses = [...new Set(gear.map((g) => g.use).filter(Boolean))];
   const lists = [...new Set(gear.map((g) => g.list).filter(Boolean))];
+  const listBox = (name) => {
+    const of = gear.filter((g) => g.list === name), blog = of.find((g) => g.blog)?.blog, trip = of.find((g) => g.trips?.length)?.trips[0], noKg = of.filter((g) => !g.weight).length;
+    return `<div class="mat-list"><h3>${esc(name)}</h3>
+        <p class="mat-sum"><b>${kg(sum(of, 'weight'))}</b> <b>${eur(sum(of, 'price'))}</b> ${noKg ? `<small>${noKg} piezas sin pesar</small>` : ''}</p>
+        <p>Lo que llevó una persona. Para un día de río no hace falta todo. Precios orientativos.</p>
+        <p class="mat-links">${blog ? `<a href="${esc(blog)}" target="_blank" rel="noopener">Leer el artículo</a>` : ''}${trip ? `<a href="/expediciones/${encodeURIComponent(trip)}/">Ver la expedición</a>` : ''}</p></div>`;
+  };
   const opt = (v, l = v) => `<option value="${esc(v)}">${esc(l)}</option>`;
   return meta(t.head, {
     title: 'Material de packraft · The River Guide by Packrafting.cat',
@@ -658,19 +667,13 @@ function materialPage(data, t, site) {
       <p class="muted">¿Qué packraft tienes tú? Indícalo en <a href="/ajustes/#mis-packrafts">Ajustes</a>.</p>
     </section>
     <section class="sect" id="equipo"><h2>Equipo <small>${gear.length}</small></h2>
-      ${gear.length ? `<form class="mat-bar mat-form" data-gear-form>
-        <label>Categoría <select name="cat"><option value="">Todas</option>${cats.map((c) => opt(c)).join('')}</select></label>
-        ${uses.length ? `<label>Uso <select name="use"><option value="">Todos</option>${uses.map((c) => opt(c)).join('')}</select></label>` : ''}
-        ${lists.length ? `<label>Lista de viaje <select name="list"><option value="">—</option>${lists.map((c) => opt(c)).join('')}</select></label>` : ''}
-        <label><input type="checkbox" name="used"> Solo lo que usamos</label>
-        <label>Ordenar <select name="sort">${opt('order', 'Recomendado')}${opt('price', 'Precio')}${opt('weight', 'Peso')}${opt('rating', 'Valoración')}${opt('ratio', 'Peso × precio')}</select></label>
-        <label>Agrupar <select name="group">${opt('cat', 'Por categoría')}${opt('brand', 'Por marca')}${opt('', 'Sin agrupar')}</select></label>
-      </form>
-      <p class="mat-total" data-gear-total></p>
-      <div data-gear-list><div class="src-grid">${gear.map(gearCard).join('')}</div></div>` : '<p class="muted">Estamos preparando la lista del equipo que usamos (palas, seguridad, ropa, campamento…). Muy pronto aquí.</p>'}
+      ${gear.length ? `${lists.map(listBox).join('')}
+      <div class="mat-tools"><p class="mat-bar" data-gear-filter><button type="button" data-v="" aria-pressed="true">Todo</button>${cats.map((c) => `<button type="button" data-v="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</p>
+        <label>Ordenar <select data-gear-sort>${opt('order', 'Recomendado')}${opt('weight', 'Más pesado')}${opt('price', 'Más caro')}</select></label></div>
+      ${cats.map((c) => { const of = gear.filter((g) => g.cat === c); return `<section class="mat-sec" data-cat="${esc(c)}"><h3><span>${esc(c)}</span> <small>${totals(of)}</small></h3><ul>${of.map(gearRow).join('')}</ul></section>`; }).join('')}` : '<p class="muted">Estamos preparando la lista del equipo que usamos (palas, seguridad, ropa, campamento…). Muy pronto aquí.</p>'}
     </section>
   </main>
-  <script type="module" src="/js/material.js?v=1"></script>
+  <script type="module" src="/js/material.js?v=2"></script>
   ` + t.foot;
 }
 
@@ -941,7 +944,7 @@ export async function compartirPage(publicDir, site) {
 export async function homeInvitePage(publicDir, site) {
   return shellPage(await template(publicDir, 'juega-en-casa'), site, {
     path: 'juega-en-casa', title: 'Juega en casa', desc: 'Di si quieres salir en «Juega en casa», para que otras personas puedan preguntarte por un río que conoces bien.',
-    h1: 'Juega en casa', lead: 'Para que quien vaya a un río pueda preguntar a alguien que lo conoce.', body: '<section class="mi-me" id="jc"><p>Cargando…</p></section>', script: '/js/juega-en-casa.js?v=1',
+    h1: 'Juega en casa', lead: 'Para que quien vaya a un río pueda preguntar a alguien que lo conoce.', body: '<section class="mi-me" id="jc"><p>Cargando…</p></section>', script: '/js/juega-en-casa.js?v=2',
   }).replace('</head>', '  <link rel="stylesheet" href="/css/mi.css?v=5">\n</head>');
 }
 
@@ -950,8 +953,8 @@ export async function meetsPage(publicDir, site) {
   return shellPage(await template(publicDir, 'quedadas'), site, {
     path: 'quedadas', title: 'Quedadas para remar', desc: 'Quedadas de packraft y kayak en The River Guide: qué ríos vamos a remar, qué día y con qué nivel. Entra, apúntate y compártelas.',
     h1: 'Quedadas', lead: 'Qué ríos vamos a remar y cuándo. Apúntate o convoca la tuya.',
-    body: '<p class="qd-say" id="qd-say" role="status" hidden></p><div id="quedadas"><p class="qd-none">Cargando…</p></div><div id="quedadas-hechas"></div>', script: '/js/quedadas.js?v=2',
-  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/quedadas.css?v=1">\n  <link rel="stylesheet" href="/css/quedadas-hechas.css?v=1">\n</head>').replace('</body>', '  <script type="module" src="/js/quedadas-hechas.js?v=1"></script>\n</body>');
+    body: '<p class="qd-say" id="qd-say" role="status" hidden></p><div id="quedadas"><p class="qd-none">Cargando…</p></div><div id="quedadas-hechas"></div>', script: '/js/quedadas.js?v=3',
+  }).replace('\n  <meta name="robots" content="noindex">', '').replace('</head>', '  <link rel="stylesheet" href="/css/quedadas.css?v=2">\n  <link rel="stylesheet" href="/css/quedadas-hechas.css?v=1">\n</head>').replace('</body>', '  <script type="module" src="/js/quedadas-hechas.js?v=1"></script>\n</body>');
 }
 
 /** /participa/: el sitio de la participación (js/participa.js). Los bloques vacíos se rellenan en el navegador. */

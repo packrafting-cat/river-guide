@@ -129,6 +129,10 @@ export default [
   ['Coincides con más gente: mira la lista y convoca.', 'You match other people: check the list and start a meetup.', 'Coincideixes amb més gent: mira la llista i convoca.', 'D’autres personnes correspondent : regardez la liste et proposez une sortie.', 'Coincidi con altre persone: guarda la lista e proponi.', 'Pasujesz do innych: zobacz listę i ogłoś wypad.'],
   ['Apuntado. Si alguien coincide, os avisamos.', 'Saved. If someone matches, we’ll tell you both.', 'Apuntat. Si algú coincideix, us avisem.', 'C’est noté. Si quelqu’un correspond, nous vous prévenons.', 'Segnato. Se qualcuno coincide, vi avvisiamo.', 'Zapisano. Gdy ktoś się dopasuje, damy wam znać.'],
   // Compartir
+  ['Grupo de WhatsApp', 'WhatsApp group', 'Grup de WhatsApp', 'Groupe WhatsApp', 'Gruppo WhatsApp', 'Grupa WhatsApp'],
+  ['Otro chat de WhatsApp', 'Another WhatsApp chat', 'Un altre xat de WhatsApp', 'Autre discussion WhatsApp', 'Altra chat di WhatsApp', 'Inny czat WhatsApp'],
+  ['Abrir Instagram', 'Open Instagram', 'Obre Instagram', 'Ouvrir Instagram', 'Apri Instagram', 'Otwórz Instagram'],
+  ['Mensaje copiado: pégalo en el grupo.', 'Message copied: paste it into the group.', 'Missatge copiat: enganxa’l al grup.', 'Message copié : collez-le dans le groupe.', 'Messaggio copiato: incollalo nel gruppo.', 'Skopiowano wiadomość: wklej ją w grupie.'],
   ['Compartir la quedada', 'Share the meetup', 'Compartir la quedada', 'Partager la sortie', 'Condividi l’uscita', 'Udostępnij wypad'],
   ['¡Convocada! Ahora, compártela', 'It’s posted! Now share it', 'Convocada! Ara, comparteix-la', 'C’est publié ! Partagez-la', 'Fatto! Ora condividila', 'Ogłoszone! Teraz udostępnij'],
   ['Historia de Instagram', 'Instagram story', 'Història d’Instagram', 'Story Instagram', 'Storia Instagram', 'Relacja na Instagramie'],

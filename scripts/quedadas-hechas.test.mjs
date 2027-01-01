@@ -22,3 +22,10 @@ test('expedición en una sola, sin visitas, sin salidas de nadie y sin nombres q
   assert.deepEqual(list[1].p, [['sergi-tur', 'Sergi Tur'], ['ana', 'Ana']]); assert.equal(list[1].more, 2); assert.doesNotMatch(JSON.stringify(list), /oculta/);
   assert.deepEqual(list[0].p, [['ana', 'Ana'], ['eva', 'Eva']]); assert.equal(list[2].t.length, 2);
 });
+
+test('un descenso aportado por otra persona no se junta con el del titular del día siguiente, salvo que repita alguien', () => {
+  const dani = { d: '2026-07-21', id: 'irati', p: ['dani'], cm: 1 }, mine = { d: '2026-07-22', id: 'esera' };
+  assert.equal(groupOutings([dani, mine]).length, 2);
+  assert.equal(groupOutings([dani, { ...mine, p: ['dani'] }]).length, 1);
+  assert.equal(groupOutings([dani, { ...dani, d: '2026-07-22' }]).length, 1);
+});

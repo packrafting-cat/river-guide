@@ -22,6 +22,7 @@
  *   GET  /api/community/admin/new?since=   → correcciones y comentarios creados después de «since»
  *   POST /api/community/admin/comment/<n>  → { status: 'ok' | 'rejected' }
  *   POST /api/community/admin/descent/<n>  → { status: 'open' | 'ok' | 'rejected' }
+ *   POST /api/community/admin/descents/autor → { ids: [hasta 25], ficha: <id de compañero> | null } los pasa a su cuenta, con sus gotas; tiene que constar en ellos. null: los devuelve a quien los envió. No avisa a nadie (_lib/descenso-autor.js)
  *   POST /api/community/admin/correction/<n> → { status: 'open' | 'accepted' (falta aplicarla en la hoja) | 'done' (aplicada) | 'rejected', cat?: 'correction' | 'range' | 'gpx' } cat: por qué dato se dan gotas
  *   POST /api/community/admin/note/<n>     → { status: 'pending' | 'ok' | 'rejected', note? } comentarios libres
  *   POST /api/community/admin/correction/<n>/comment → { text, name? } publica la corrección también como comentario
@@ -60,6 +61,7 @@ import { COMMENT_MAX, COMMENT_STATUSES, addComment, commentList, ensureComments,
 import { ensureHazards, normalizeHazard, addHazard, insertHazard, publicHazards, hazardList, HAZARD_STATUSES } from '../../_lib/hazards.js';
 import { normalizeDescent, withTexts, resolveFlow, ensureDescents, nameKey } from '../../_lib/descents.js';
 import { descentApproved, descentWithdrawn } from '../../_lib/companeros-avisos.js';
+import { moveDescents } from '../../_lib/descenso-autor.js';
 import { approvedText, sidsOf } from '../../_lib/estuve.js';
 import { normalizeLists } from '../../_lib/companion-lists.js';
 import { photoId } from '../../_lib/companion-photos.js';
@@ -736,6 +738,10 @@ async function admin(request, env, db, route) {
     const r = await db.prepare("UPDATE descents SET data=?,updated=? WHERE id=? AND COALESCE(data,'{}')=?").bind(JSON.stringify(withTexts(JSON.parse(old), b)), now(), id, old).run();
     if (!r.meta.changes) return json({ error: 'El descenso ha cambiado. Recarga la página.' }, 409);
     return json({ ok: true });
+  }
+  if (request.method === 'POST' && route === 'admin/descents/autor') {
+    const r = await moveDescents(db, await body(request));
+    return r.error ? json({ error: r.error }, r.status) : json({ ok: true, n: r.n });
   }
   const ds = route.match(/^admin\/descent\/(\d+)$/);
   if (request.method === 'POST' && ds) {

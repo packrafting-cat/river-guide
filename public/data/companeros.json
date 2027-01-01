@@ -196,18 +196,43 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 44,
-    "days": 39,
+    "descents": 45,
+    "days": 40,
     "first": "2024-11-17",
     "last": "2026-09-26",
     "rivers": 19,
-    "km": 682,
+    "km": 697,
     "countries": [
       "España",
       "Catalunya",
       "Eslovenia",
       "Estados Unidos",
       "Francia"
+    ]
+  },
+  {
+    "id": "carlos-izquierdo",
+    "name": "Carlos Izquierdo",
+    "avatar": null,
+    "socio": true,
+    "role": "destacado",
+    "about": "Conoce como nadie los ríos de Castellón y Teruel y el Isère, y nos ha guiado en muchos de ellos. El Soča es uno de sus ríos favoritos.",
+    "expert": [
+      "Mijares"
+    ],
+    "descents": 43,
+    "days": 34,
+    "first": "2022-12-17",
+    "last": "2026-12-25",
+    "rivers": 15,
+    "km": 600,
+    "countries": [
+      "España",
+      "Eslovenia",
+      "Marruecos",
+      "Montenegro",
+      "Finlandia",
+      "Catalunya"
     ]
   },
   {
@@ -227,31 +252,6 @@
       "Italia",
       "Francia",
       "India"
-    ]
-  },
-  {
-    "id": "carlos-izquierdo",
-    "name": "Carlos Izquierdo",
-    "avatar": null,
-    "socio": true,
-    "role": "destacado",
-    "about": "Conoce como nadie los ríos de Castellón y Teruel y el Isère, y nos ha guiado en muchos de ellos. El Soča es uno de sus ríos favoritos.",
-    "expert": [
-      "Mijares"
-    ],
-    "descents": 41,
-    "days": 32,
-    "first": "2022-12-17",
-    "last": "2026-12-25",
-    "rivers": 15,
-    "km": 596,
-    "countries": [
-      "España",
-      "Eslovenia",
-      "Marruecos",
-      "Montenegro",
-      "Finlandia",
-      "Catalunya"
     ]
   },
   {
@@ -498,6 +498,23 @@
     ]
   },
   {
+    "id": "daniel-velilla",
+    "name": "Daniel Velilla",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 21,
+    "days": 20,
+    "first": "2026-01-03",
+    "last": "2026-12-13",
+    "rivers": 7,
+    "km": 164,
+    "countries": [
+      "España",
+      "Catalunya"
+    ]
+  },
+  {
     "id": "josep-vilella",
     "name": "Josep Vilella",
     "avatar": null,
@@ -721,12 +738,12 @@
     "avatar": null,
     "socio": true,
     "role": "socio",
-    "descents": 12,
-    "days": 11,
+    "descents": 13,
+    "days": 12,
     "first": "2025-04-05",
     "last": "2026-12-20",
-    "rivers": 6,
-    "km": 90,
+    "rivers": 7,
+    "km": 105,
     "countries": [
       "España"
     ]
@@ -786,23 +803,6 @@
     "km": 144,
     "countries": [
       "India"
-    ]
-  },
-  {
-    "id": "daniel-velilla",
-    "name": "Daniel Velilla",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 10,
-    "days": 9,
-    "first": "2026-03-20",
-    "last": "2026-12-13",
-    "rivers": 4,
-    "km": 120,
-    "countries": [
-      "España",
-      "Catalunya"
     ]
   },
   {
@@ -910,6 +910,23 @@
     ]
   },
   {
+    "id": "raul-colom",
+    "name": "Raül Colom",
+    "avatar": null,
+    "socio": true,
+    "role": "socio",
+    "descents": 8,
+    "days": 6,
+    "first": "2026-07-04",
+    "last": "2026-09-27",
+    "rivers": 3,
+    "km": 110,
+    "countries": [
+      "España",
+      "Catalunya"
+    ]
+  },
+  {
     "id": "romeu",
     "name": "Romeu",
     "avatar": null,
@@ -970,23 +987,6 @@
     "last": "2026-09-27",
     "rivers": 4,
     "km": 63,
-    "countries": [
-      "España",
-      "Catalunya"
-    ]
-  },
-  {
-    "id": "raul-colom",
-    "name": "Raül Colom",
-    "avatar": null,
-    "socio": true,
-    "role": "socio",
-    "descents": 7,
-    "days": 5,
-    "first": "2026-07-04",
-    "last": "2026-09-27",
-    "rivers": 2,
-    "km": 109,
     "countries": [
       "España",
       "Catalunya"

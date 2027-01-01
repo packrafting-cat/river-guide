@@ -27,6 +27,8 @@ export function groupOutings(list, posOf = () => null) {
       if (gap > 1) return false;
       const was = names(x.filter((y) => y.d === last.d)), now = names([e]), same = now.some((n) => was.includes(n)), a = posOf(last), b = posOf(e);
       if (was.length && now.length && !same) return false;
+      // Lo aportado por otra persona (cm) no es una salida del titular: solo se juntan si repite alguien.
+      if (!same && x.filter((y) => y.d === last.d).every((y) => y.cm) !== !!e.cm) return false;
       return same || !a || !b || kmBetween(a, b) <= FAR;
     });
     if (g) g.push(e); else out.push([e]);

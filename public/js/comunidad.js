@@ -2,7 +2,7 @@ import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
 import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?v=2';
 import { lineaWait } from './silueta.js?v=1';
-import { mountKnow } from './conocen.js?v=3';
+import { mountKnow } from './conocen.js?v=4';
 import { mountHazards, hazardDialog } from './hazards.js?v=1';
 import { mountCommunityNotices } from './community-notices.js?v=2';
 // Comunidad: favoritos y «Quiero ir» (en el navegador y, con cuenta, en ella: guardado.js), valoraciones con comentario moderado, seguir un tramo
