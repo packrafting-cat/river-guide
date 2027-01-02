@@ -1290,7 +1290,8 @@ async function writeCompanions(sections) {
   };
   const stats = (id) => {
     if (owner && id === owner.id) return ownerStats();
-    const mine = [...rows, ...CMSUM.rows].filter((x) => x.ids.includes(id) && (!x.v || x.cp)); // las visitas no cuentan como descensos, salvo si los compañeros sí remaron (cp)
+    // Una fila sin fecha no es un descenso: es un plan o un «Integral» que ya está contado por días. Tampoco sale en el calendario ni en el paddle log.
+    const mine = [...rows.filter((x) => x.d), ...CMSUM.rows].filter((x) => x.ids.includes(id) && (!x.v || x.cp)); // las visitas no cuentan como descensos, salvo si los compañeros sí remaron (cp)
     const dated = mine.filter((x) => x.d).map((x) => x.d).sort();
     const secs = [...new Set(mine.map((x) => x.id).filter(Boolean))].map((x) => byId.get(x)).filter(Boolean);
     return {
