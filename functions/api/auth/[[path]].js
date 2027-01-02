@@ -208,8 +208,10 @@ async function register(request, env, db, step, body, who) {
   return json({ ok: true, devices: inv.recover ? 1 : mine.length + 1 }, 201, { 'set-cookie': await openSession(db, { userId: inv.id, credentialId: cred.id, role: inv.role }) });
 }
 
+/** Cómo sale la llave en el móvil (Sergi, 2/1/2027): de quién es y de dónde. Solo con el nombre, «Palista 1234» no dice nada en la lista de claves. */
+const keyName = (name) => `${name} · The River Guide`;
 const creationOptions = (rp, challenge, user, exclude = []) => ({
-  challenge, rp: { id: rp.id, name: RP_NAME }, user: { id: user.id, name: user.name, displayName: user.name },
+  challenge, rp: { id: rp.id, name: RP_NAME }, user: { id: user.id, name: keyName(user.name), displayName: keyName(user.name) },
   pubKeyCredParams: ALGS.map((alg) => ({ type: 'public-key', alg })), timeout: 300000, attestation: 'none',
   authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' },
   excludeCredentials: exclude.map((id) => ({ type: 'public-key', id })),

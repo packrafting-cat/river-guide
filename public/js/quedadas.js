@@ -4,7 +4,7 @@ import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, da
 import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=3';
 import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { openShare } from './quedadas-compartir.js?v=5';
-import { call } from './passkey.js?v=3';
+import { call } from './passkey.js?v=4';
 import { loadIndex, riverKey, sectionHref } from './tramo-existente.js?v=5';
 import { ensureLevels, flowInfo, flowOf } from './flow-levels.js';
 
@@ -173,7 +173,7 @@ async function load() { data = await api(); render(); }
 const reload = async (text) => { await load(); if (text) say(text); };
 async function enter() {
   if (demo) { say('En la demostración no se entra: cambia «Ver como».'); return; }
-  try { const { entrar } = await import('./entrar.js?v=2'); if (!await entrar()) return; const { account } = await call('me'); document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: account })); await load(); }
+  try { const { entrar } = await import('./entrar.js?v=3'); if (!await entrar()) return; const { account } = await call('me'); document.dispatchEvent(new CustomEvent('rg:cuenta', { detail: account })); await load(); }
   catch (e) { say(`${e.message}`, true); }
 }
 const share = (m, fresh = false) => { const s = secOf(m.sid); openShare(m, { today, url: urlOf(m), section: s ? location.origin + sectionHref(s) : '', group: data.me?.group || '', fresh }); };

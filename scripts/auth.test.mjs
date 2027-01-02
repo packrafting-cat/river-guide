@@ -853,7 +853,7 @@ test('código: crea la cuenta, y desde otro dispositivo entra en la misma sin co
   assert.equal((await one.go('me')).j.account.name, 'marta.puig', 'la primera sesión sigue');
   assert.equal((await two.go('code', 'POST', { email: 'x@example.com' })).s, 409); assert.equal((await byCode(env, sent, 'no vale')).r.s, 400);
   // Guarda la passkey y la próxima vez entra con ella.
-  const dev = await device(), o = await two.go('passkey/options', 'POST', {}); assert.equal((await two.go('passkey/verify', 'POST', { credential: await dev.create(o.j.publicKey), label: 'Móvil' })).s, 201);
+  const dev = await device(), o = await two.go('passkey/options', 'POST', {}); assert.equal(o.j.publicKey.user.name, 'marta.puig · The River Guide'); assert.equal((await two.go('passkey/verify', 'POST', { credential: await dev.create(o.j.publicKey), label: 'Móvil' })).s, 201);
   const again = browser(env); assert.equal((await enter(again, dev)).s, 200); assert.equal((await again('me')).j.account.devices, 1);
   await one.go('logout/otros', 'POST', {}); assert.deepEqual([(await one.go('me')).j.account.devices, (await two.go('me')).j.account, (await again('me')).j.account], [1, null, null]);
   assert.ok(!/example\.com/.test(dumpOf(env)), 'el email no está en claro');

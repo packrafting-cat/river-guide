@@ -1,6 +1,6 @@
 // Entrada común a todas las páginas de /admin/. Cada página llama a gate('zona', cargar) y usa api() en vez de fetch().
 // La sesión va en una cookie que JavaScript no puede leer: aquí no se guarda ninguna clave.
-import { call, login, supported } from '/js/passkey.js?v=3';
+import { call, login, supported } from '/js/passkey.js?v=4';
 import { mountBar, paintBar, paintPending } from './barra.js?v=3';
 import { markTeam } from '/js/equipo.js?v=1';
 

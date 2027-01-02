@@ -1,6 +1,6 @@
 // /compras/: los socios proponen compras conjuntas y cada organizador gestiona las suyas. Se entra con la cuenta de la guía.
-import { call } from '/js/passkey.js?v=3';
-import { entrar } from '/js/entrar.js?v=2';
+import { call } from '/js/passkey.js?v=4';
+import { entrar } from '/js/entrar.js?v=3';
 import { start } from '/js/compras-gestion.js?v=12';
 import { openPush } from '/js/push.js?v=3';
 

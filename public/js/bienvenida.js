@@ -108,7 +108,7 @@ const FINISH = { icon: '⭐', title: 'Todo listo', next: 'Empezar la visita virt
 /** Quien entra desde un dispositivo nuevo ya conoce la guía: si su cuenta aún no tiene un mapa guardado, solo lo elige. */
 const START = () => [HELLO, LAYERS, BASE, FIND, FINISH], BACK = [HELLO, LAYERS, BASE, FINISH];
 // ------------------------------------------------------------------ cuenta
-const acceso = () => import('./entrar.js?v=2'), pregunta = () => import('./passkey.js?v=3');
+const acceso = () => import('./entrar.js?v=3'), pregunta = () => import('./passkey.js?v=4');
 /** Avisa a la cabecera de quién ha entrado y devuelve la respuesta de /api/auth/me. */
 async function tellHeader(k) {
   const me = await k.call('me');

@@ -7,10 +7,11 @@ const azar = (n) => crypto.getRandomValues(new Uint8Array(n));
 export function demo(k) {
   let email = '';
   const wait = () => new Promise((ok) => { setTimeout(ok, 500); }), err = (m, code) => Object.assign(new Error(m), { status: 400, code });
-  const rp = { id: location.hostname, name: 'The River Guide · vista previa' };
+  const rp = { id: location.hostname, name: 'The River Guide' };
+  const nombre = () => `${email ? email.split('@')[0] : 'Palista 1234'} · The River Guide`; // como en el servidor
   const crear = async () => {
     try {
-      await navigator.credentials.create({ publicKey: { challenge: azar(32), rp, user: { id: azar(16), name: email || 'Prueba', displayName: email || 'Prueba' }, pubKeyCredParams: [-7, -257].map((alg) => ({ type: 'public-key', alg })), timeout: 300000, attestation: 'none', authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' } } });
+      await navigator.credentials.create({ publicKey: { challenge: azar(32), rp, user: { id: azar(16), name: nombre(), displayName: nombre() }, pubKeyCredParams: [-7, -257].map((alg) => ({ type: 'public-key', alg })), timeout: 300000, attestation: 'none', authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' } } });
     } catch (e) { throw err(`No se ha creado la passkey (${e.name}).`, e.name); }
   };
   const usar = async (more = {}) => {
@@ -19,8 +20,7 @@ export function demo(k) {
   return {
     ...k, known: () => false, login: () => usar(), signup: crear, add: crear,
     quick: async () => {
-      const can = await window.PublicKeyCredential?.getClientCapabilities?.().catch(() => null);
-      if (!can?.immediateGet) return false;
+      if (!await k.silent()) return false;
       try { await usar({ uiMode: 'immediate' }); return true; } catch { return false; }
     },
     call: async (path, method, body = {}) => {
