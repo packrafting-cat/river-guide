@@ -408,6 +408,14 @@ test('segundo dispositivo de una cuenta pública', async () => {
   assert.equal((await pc('register/verify', 'POST', { invite: inv.j.url.split('=')[1], credential: await (await device()).create(o.j.publicKey) })).s, 201);
   assert.deepEqual([(await pc('me')).j.account.devices, (await pc('me')).j.areas], [2, []]);
 });
+test('copia en papel: cada cual recibe lo que escribió en sus descensos, y nadie más', async () => {
+  const env = openSite(), C = at(community, 'community'), go = browser(env), other = browser(env), cid = 'navegador-de-prueba-1';
+  await join(go, await device()); await join(other, await device(), 'Leo');
+  assert.equal((await go('descent', 'POST', { sid: 'rio-a', cid, date: '2025-05-03', companions: ['Pere'], notes: 'Una presa' }, C)).s, 200);
+  const d = (await go(`mine?cid=${cid}`, 'GET', undefined, C)).j.descents;
+  assert.deepEqual([d.length, d[0].companions, d[0].extra.notes, d[0].cid, d[0].ip], [1, ['Pere'], 'Una presa', undefined, undefined]);
+  assert.equal((await other(`mine?cid=${cid}`, 'GET', undefined, C)).j.descents.length, 0);
+});
 test('unir un navegador: pasa todo a la cuenta una vez, vale la última valoración y nadie más lo puede tomar', async () => {
   const env = openSite(), C = at(community, 'community'), P = at(propuestas, 'propuestas'), cid = 'navegador-de-prueba-1', go = browser(env), anon = browser(env);
   const mine = async (g, id = cid) => (await g(`mine?cid=${id}`, 'GET', undefined, C)).j;

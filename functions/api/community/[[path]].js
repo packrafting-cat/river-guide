@@ -573,7 +573,7 @@ async function mine(request, env, db) {
   const v = await db.prepare('SELECT v.sid, v.created AS date, (SELECT COUNT(*) FROM votes x WHERE x.sid = v.sid AND (x.vale = 1 OR x.cid = v.cid)) AS total FROM votes v WHERE v.cid = ? ORDER BY v.created DESC').bind(hc).all();
   const c = await db.prepare("SELECT sid, text, status, created AS date, CASE WHEN status = 'rejected' THEN note END AS note FROM corrections WHERE cid = ? ORDER BY id DESC").bind(hc).all();
   const p = await db.prepare('SELECT companion,label,kind,status,created AS date,updated FROM companion_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
-  const d = await db.prepare("SELECT sid,date AS day,status,created AS date,updated,CASE WHEN status='rejected' THEN note END AS note FROM descents WHERE cid=? ORDER BY id DESC").bind(hc).all();
+  const d = await db.prepare("SELECT sid,date AS day,companions,albums,data,status,created AS date,updated,CASE WHEN status='rejected' THEN note END AS note FROM descents WHERE cid=? ORDER BY id DESC").bind(hc).all();
   const hz = await db.prepare("SELECT sid, kind, place, day, status, created AS date, CASE WHEN status = 'rejected' THEN note END AS note FROM hazards WHERE cid = ? ORDER BY id DESC").bind(hc).all();
   const free = await db.prepare("SELECT sid, text, status, created AS date, CASE WHEN status = 'rejected' THEN note END AS note FROM comments WHERE cid = ? ORDER BY id DESC").bind(hc).all();
   const covers = await db.prepare('SELECT target,label,status,created AS date,updated FROM cover_proposals WHERE cid=? ORDER BY id DESC').bind(hc).all();
@@ -591,7 +591,7 @@ async function mine(request, env, db) {
       return { ...x, river: f.river || '', section: f.section || '', gotas };
     });
   }
-  return json({ ...account, ratings: r.results, votes: v.results, corrections: c.results, companionProposals:p.results, descents:d.results, hazards: hz.results, comments: free.results, coverProposals:covers.results });
+  return json({ ...account, ratings: r.results, votes: v.results, corrections: c.results, companionProposals:p.results, descents: d.results.map(descentRow), hazards: hz.results, comments: free.results, coverProposals:covers.results });
 }
 
 // ------------------------------------------------------------ administración
