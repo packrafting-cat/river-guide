@@ -739,15 +739,15 @@
   "key": "0244975906d7",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:30:19.442Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:19.269Z"
  },
  "bombana-bajo": {
   "key": "1ac47d8a4935",
   "status": "fail",
   "error": "el embarque está a 1.3 km del río",
-  "tries": 9,
-  "at": "2026-12-31T21:30:25.122Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:24.675Z"
  },
  "bornova-s2-pradena-de-atienza-la-constante": {
   "key": "55fa3eb7c897",
@@ -921,8 +921,8 @@
   "key": "f364afb24a7f",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:30:30.985Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:30.285Z"
  },
  "cahoacan-manuel-lazos-tapachula": {
   "key": "d4ea3de5d361",
@@ -956,8 +956,8 @@
   "key": "a7bd444e7a17",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:30:13.765Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:13.980Z"
  },
  "cardener-t1-presa-llosa-de-cavall-a-olius": {
   "key": "b548cc5e2521",
@@ -1071,8 +1071,8 @@
   "key": "33e4edefb8cf",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:51:02.818Z"
+  "tries": 10,
+  "at": "2027-01-02T06:12:43.588Z"
  },
  "chacamax-babilonia-nututun": {
   "key": "3068d5483426",
@@ -1092,8 +1092,8 @@
   "key": "424c765e6ba5",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:30:36.661Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:35.769Z"
  },
  "chiquito-chiapas-villa-del-rio-rio-negro-pueblo-viejo": {
   "key": "b0ec8b1c6ba0",
@@ -1892,8 +1892,8 @@
   "key": "40ca9286a634",
   "status": "fail",
   "error": "el desembarque está a 0.8 km del río",
-  "tries": 9,
-  "at": "2026-12-31T21:34:35.273Z"
+  "tries": 10,
+  "at": "2027-01-02T06:12:49.225Z"
  },
  "escalon-amatan-cerro-blanco": {
   "key": "ba98bff94e26",
@@ -2514,8 +2514,8 @@
   "key": "b539f1cab7de",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:30:42.171Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:41.079Z"
  },
  "huehuetan-alto-puente-alemania": {
   "key": "5bb91815b081",
@@ -2745,8 +2745,8 @@
   "key": "72cdf506ce0b",
   "status": "fail",
   "error": "el desembarque está a 0.6 km del río",
-  "tries": 9,
-  "at": "2026-12-31T21:29:56.354Z"
+  "tries": 10,
+  "at": "2027-01-02T06:09:57.418Z"
  },
  "jaramilla-s2-penalba-de-la-sierra-matallana": {
   "key": "aea11054da9d",
@@ -3505,8 +3505,8 @@
   "key": "6f1ba070a469",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:30:48.200Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:46.767Z"
  },
  "melloul-puente-de-hierro-catedral": {
   "key": "6f9530309c18",
@@ -4008,8 +4008,8 @@
   "key": "ec99e44d0886",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:32:48.833Z"
+  "tries": 10,
+  "at": "2027-01-02T06:11:03.524Z"
  },
  "nueva-palestina-principal-nueva-palestina-carretera-el-cacao": {
   "key": "f956cb88a746",
@@ -4552,8 +4552,8 @@
   "key": "b168d12d6bb2",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:30:08.082Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:08.590Z"
  },
  "sana": {
   "key": "d12a49e49304",
@@ -4588,8 +4588,8 @@
   "key": "e1048ccbd8c6",
   "status": "fail",
   "error": "sin camino por el cauce",
-  "tries": 9,
-  "at": "2026-12-31T21:31:54.815Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:52.571Z"
  },
  "santo-domingo-canones-bajos": {
   "key": "1e99c3762e10",
@@ -5373,15 +5373,15 @@
   "key": "496bd4553111",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 15,
-  "at": "2026-12-31T21:29:54.909Z"
+  "tries": 16,
+  "at": "2027-01-02T06:09:56.336Z"
  },
  "tepuzapa-el-triunfo-puente-el-chipilin": {
   "key": "5f85eb27b745",
   "status": "fail",
   "error": "el embarque está a 0.7 km del río",
-  "tries": 9,
-  "at": "2026-12-31T21:32:21.900Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:58.046Z"
  },
  "ter-bescano-girona": {
   "key": "5930991ac898",
@@ -5449,8 +5449,8 @@
   "key": "752c0599cb3f",
   "status": "fail",
   "error": "el embarque está a 0.6 km del río",
-  "tries": 9,
-  "at": "2026-12-31T21:35:12.348Z"
+  "tries": 10,
+  "at": "2027-01-02T06:12:54.829Z"
  },
  "tietar-s2-la-iglesuela-buenaventura": {
   "key": "83427d249d2e",
@@ -5556,8 +5556,8 @@
   "key": "0906f8b61cc5",
   "status": "fail",
   "error": "el desembarque está a 0.9 km del río",
-  "tries": 9,
-  "at": "2026-12-31T21:30:02.222Z"
+  "tries": 10,
+  "at": "2027-01-02T06:10:03.004Z"
  },
  "trevelez-cortijo-del-rascal-busquistar": {
   "key": "7ca4666eab06",
@@ -5622,8 +5622,8 @@
   "key": "73fec1442d3d",
   "status": "fail",
   "error": "GPX: el enlace no devuelve un GPX (¿no es público?)",
-  "tries": 15,
-  "at": "2026-12-31T21:29:54.210Z"
+  "tries": 16,
+  "at": "2027-01-02T06:09:55.577Z"
  },
  "turia-la-caballera-zagra": {
   "key": "7426fa9c8179",
