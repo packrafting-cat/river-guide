@@ -1,6 +1,6 @@
 import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
-import { mountCommunityNotices } from './community-notices.js?v=2';
+import { mountCommunityNotices } from './community-notices.js?v=3';
 import { stockPhoto } from './event-photos.js?v=2';
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const safe = v => {try{const u=new URL(v,location.origin);return (!u.username&&!u.password&&(u.protocol==='https:'||u.origin===location.origin)&&(u.origin===location.origin||/^https:/i.test(v)))?u.href:''}catch{return ''}};

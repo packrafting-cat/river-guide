@@ -1,7 +1,7 @@
 import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
 import { montarSubida } from './fotos.js?v=11';
-import { mountCommunityNotices } from './community-notices.js?v=2';
+import { mountCommunityNotices } from './community-notices.js?v=3';
 import { cid, favorites, wishlist } from './comunidad.js?v=7';
 const esc = v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
 export const labels = {'avatar':'Cambiar avatar','add-photo':'Añadir foto a la galería','remove-photo':'Quitar foto de la galería','remove-avatar':'Quitar avatar','noindex':'No aparecer en Google u otros buscadores','unpublish':'Solicitar retirar la ficha pública','name':'Corregir nombre o alias','descent':'Corregir descensos o fechas','profile':'Completar la ficha (presentación y redes)','lists':'Publicar mis listas de ríos','other':'Otros ajustes'};

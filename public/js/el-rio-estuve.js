@@ -4,7 +4,7 @@
 import { enviar } from '/js/humano.js?v=1';
 import { SCENE, DROPS } from '/js/gracias.js';
 import { cid } from '/js/comunidad.js?v=7';
-import { tellMe, told } from '/js/community-notices.js?v=2';
+import { autoTell, tellMe } from '/js/community-notices.js?v=3';
 import { pushSupport } from '/js/push.js?v=3';
 import { canInstall, install } from '/js/instalar.js';
 import { rank, questions, answersOf, KEY } from '/js/el-rio-estuve-modelo.js';
@@ -121,7 +121,7 @@ export async function openJoin(x) {
       <div class="es-rows">${push === 'ok' ? '<button type="button" class="es-row" data-push><i aria-hidden="true">🔔</i><span><b>Avísame cuando esté</b><small>Una notificación en este dispositivo</small></span></button>' : ''}<button type="button" class="es-row" data-pics><i aria-hidden="true">📷</i><span><b>Subir mis fotos</b><small>Las de ese día, en la salida</small></span></button>${way ? `<button type="button" class="es-row" data-app><i aria-hidden="true">📲</i><span><b>Instalar la app</b><small>${push === 'ios' ? 'En iPhone hace falta para recibir avisos' : 'La guía, con su icono en tu móvil'}</small></span></button>` : ''}</div><p class="es-msg" role="status"></p>
       <div class="es-acts"><button type="button" class="btn primary" data-talk>¿Cómo fue? Cuéntalo en un minuto</button><button type="button" class="es-link" data-x>Cerrar</button></div></div>`, scene ? 'es-top' : '');
     const say = (t) => { el.querySelector('.es-msg').textContent = t; }, bell = el.querySelector('[data-push]');
-    if (bell && !demo) told(cid()).then((on) => { if (on) bell.remove(); }).catch(() => {});
+    if (bell && !demo) autoTell(cid(), true).then((on) => { if (on) bell.remove(); }).catch(() => {});
     if (bell) bell.onclick = async () => {
       if (demo) { ok(bell, 'Te avisaremos'); return; }
       busy(bell, true); try { await tellMe(cid()); ok(bell, 'Te avisaremos'); say(''); } catch (e) { busy(bell, false); say(e.message === 'denied' ? 'El navegador ha bloqueado los avisos. Puedes permitirlos en sus ajustes.' : e.message === 'dismissed' ? 'No has dado permiso para los avisos.' : 'No se ha podido activar. Prueba otra vez.'); }

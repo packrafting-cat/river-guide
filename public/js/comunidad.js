@@ -4,7 +4,7 @@ import { creditHtml, mountCredit, readCredit, mountCredits } from './credits.js?
 import { lineaWait } from './silueta.js?v=1';
 import { mountKnow } from './conocen.js?v=4';
 import { mountHazards, hazardDialog } from './hazards.js?v=1';
-import { mountCommunityNotices } from './community-notices.js?v=2';
+import { mountCommunityNotices } from './community-notices.js?v=3';
 // Comunidad: favoritos y «Quiero ir» (en el navegador y, con cuenta, en ella: guardado.js), valoraciones con comentario moderado, seguir un tramo
 // (avisos), proponer una corrección, votar artículos pendientes y apoyar a Packrafting.cat.
 import { setFollow, pushState, pushSupport } from './push.js?v=3';

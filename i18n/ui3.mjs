@@ -2378,4 +2378,5 @@ export default [
   ["Te enviamos un código para entrar. Si aún no tienes cuenta, la creamos.", "We send you a code to sign in. If you do not have an account yet, we create it.", "T'enviem un codi per entrar. Si encara no tens compte, el creem.", "Nous vous envoyons un code de connexion. Si vous n'avez pas encore de compte, nous le créons.", "Ti mandiamo un codice per accedere. Se non hai ancora un account, lo creiamo."],
   ["Enviarme el código", "Send me the code", "Envieu-me el codi", "M'envoyer le code", "Inviatemi il codice"],
   ["Usar la llave de otro móvil", "Use the key on another phone", "Fer servir la clau d'un altre mòbil", "Utiliser la clé d'un autre téléphone", "Usa la chiave di un altro telefono"],
+  ["Falta tu permiso: el navegador lo pide una sola vez.", "Your permission is missing: the browser asks only once.", "Falta el teu permís: el navegador el demana un sol cop.", "Il manque votre autorisation : le navigateur ne la demande qu'une fois.", "Manca il tuo permesso: il browser lo chiede una sola volta."],
 ];

@@ -1,4 +1,4 @@
-import { mountCommunityNotices } from './community-notices.js?v=2';
+import { mountCommunityNotices } from './community-notices.js?v=3';
 // /mi/: favoritos, ríos donde quiero ir, tramos seguidos y aportaciones de este navegador a la comunidad.
 import { realImage, PLACEHOLDER_LOGO } from './config.js?v=2';
 import { countryList } from './places.js';
@@ -278,7 +278,7 @@ async function render(giftNote = '', duckNote = '') {
   // La foto de la cuenta manda sobre la de la ficha, que puede ser otra.
   if (account) photo().then((url) => { const f = $('[data-face]'); if (!url || !f) return; const i = new Image(); i.alt = ''; i.className = 'mi-av'; i.referrerPolicy = 'no-referrer'; i.onload = () => f.replaceChildren(i); i.src = url; });
   bindMe();
-  mountCommunityNotices($('#mi-notices'), cid());
+  mountCommunityNotices($('#mi-notices'), cid(), { ask: false });
   if (goTo) goSection(goTo);
   const parts = [mountAsks($('#preguntas'))], open = (id) => () => goSection(id);
   if ($('#actividad')) parts.push(mountActivity($('#actividad')));

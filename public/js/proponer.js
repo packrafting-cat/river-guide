@@ -14,6 +14,7 @@ import { contactHtml, mountContact, readMail, rememberContact, formErrors, conta
 
 import { originOf } from '/js/origen-campos.js?v=2';
 import { enable, pushState, pushSupport, invalidatePushState } from '/js/push.js?v=3';
+import { autoEndpoint, keepOff } from '/js/community-notices.js?v=3';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -66,7 +67,8 @@ function proposalRow(p, extra = '') {
   return `<div class="pp-proposal"><div class="pp-proposal-info">${extra}<span data-status>${badge()}</span><small data-updated></small></div>
     <div class="pp-notify"><button type="button" class="pp-btn alt" data-notify hidden>Activar avisos</button><small data-feedback role="status"></small></div></div>`;
 }
-async function mountProposal(row, p) {
+/** recien: se acaba de enviar. Los avisos van encendidos de serie (community-notices.js). */
+async function mountProposal(row, p, recien = false) {
   if (!row) return;
   const btn = row.querySelector('[data-notify]'), feedback = row.querySelector('[data-feedback]');
   let subscribed = false;
@@ -79,10 +81,13 @@ async function mountProposal(row, p) {
     if (pushSupport() === 'ios') feedback.textContent = 'Para recibir avisos en iPhone/iPad, añade la web a la pantalla de inicio.';
     else if (pushSupport() === 'no') feedback.textContent = 'Este navegador no admite notificaciones.';
   }
+  const mine = recien ? autoEndpoint(true).catch(() => '') : null; // antes de esperar a nada: el permiso solo se puede pedir recién pulsado
   try {
     show(await proposalStatus(p));
+    const auto = await mine;
+    if (auto) { show(await proposalStatus(p, auto, true)); invalidatePushState(); feedback.textContent = 'Avisos activados en este dispositivo.'; }
     const st = await Promise.race([pushState().catch(() => ({})), new Promise(resolve => setTimeout(() => resolve({}), 2000))]);
-    if (st.endpoint) show(await proposalStatus(p, st.endpoint));
+    if (!auto && st.endpoint) show(await proposalStatus(p, st.endpoint));
   } catch {
     row.querySelector('[data-status]').innerHTML = '<span class="pp-status pp-unknown">Estado no disponible</span>';
     return;
@@ -94,6 +99,7 @@ async function mountProposal(row, p) {
       const endpoint = subscribed ? (await pushState()).endpoint : (await enable(false)).endpoint;
       if (!endpoint) throw new Error('server');
       show(await proposalStatus(p, endpoint, !subscribed));
+      keepOff(!subscribed);
       invalidatePushState();
       feedback.textContent = subscribed ? 'Avisos activados en este dispositivo.' : 'Avisos desactivados.';
     } catch (e) {
@@ -553,7 +559,7 @@ async function send() {
       <div id="pp-confirm">${proposalRow({ id: d.id, key: d.key })}</div>
       <p><button type="button" class="pp-btn" id="copy">Copiar el enlace</button> <a class="pp-btn alt" href="/proponer/">Aportar otra ruta</a></p></section>`;
     mineForm?.subirFotos(`propuesta:${d.id}`, $('[data-subida]'));
-    mountProposal($('#pp-confirm .pp-proposal'), { id: d.id, key: d.key });
+    mountProposal($('#pp-confirm .pp-proposal'), { id: d.id, key: d.key }, true);
     $('#copy').addEventListener('click', () => navigator.clipboard?.writeText(link).then(() => { $('#copy').textContent = '✓ Copiado'; }));
   } catch { say('No se ha podido enviar. Inténtalo más tarde.', true); b.disabled = false; }
 }
