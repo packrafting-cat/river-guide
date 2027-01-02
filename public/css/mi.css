@@ -220,7 +220,7 @@
 .mi-none ul { list-style: none; margin: 0; padding: 0 0 12px; } .mi-none li { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 4px 24px; padding: 10px 0; font-size: 14px; line-height: 1.45; } .mi-none li b { font-weight: 600; } .mi-none li span { color: var(--muted); }
 
 /* Diario: cifras grandes con su nombre flojo, y un descenso por fila */
-.mi-view .mi-me-kpis { gap: 12px 40px; margin: 0; } .mi-view .mi-me-kpis div { display: flex; flex-direction: column-reverse; min-width: 0; } .mi-view .mi-me-kpis dt { font-size: 13px; } .mi-view .mi-me-kpis dd { font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.mi-view .mi-me-kpis { gap: 12px 40px; margin: 0 0 16px; } .mi-view .mi-me-kpis div { display: flex; flex-direction: column-reverse; min-width: 0; } .mi-view .mi-me-kpis dt { font-size: 13px; } .mi-view .mi-me-kpis dd { font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .mi-view .mi-me .mi-me-year { margin: 12px 0 16px; font-size: 14px; } .mi-view .mi-me-actions { margin: 0 !important; } #mi .mi-view .btn { min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; } #mi .mi-view .btn[hidden] { display: none; }
 .mi-view .mi-log { padding: 0; } .mi-view .mi-log summary { min-height: 44px; display: flex; align-items: center; gap: 8px; } .mi-view .mi-log summary::before { content: '›'; font-size: 20px; color: var(--muted); transition: transform .15s; } .mi-view .mi-log[open] summary::before { transform: rotate(90deg); } .mi-view :is(.mi-log, .mi-none, .bd-rest) summary::-webkit-details-marker { display: none; } .mi-view .mi-log summary small { font-size: 14px; }
 .mi-view .mi-log ol { gap: 0; margin: 0; font-size: 15px; } .mi-view .mi-log li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding: 8px 0; line-height: 1.4; } .mi-view .mi-log li + li { box-shadow: inset 0 1px var(--line); }
@@ -272,3 +272,13 @@
 /* Fotos en las que sales */
 .ft-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; padding: 0; list-style: none; } .ft-l li { display: grid; gap: 4px; align-content: start; justify-items: start; font-size: 13px; }
 .ft-v { width: 100%; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: none; cursor: zoom-in; } .ft-v img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Copia en papel o PDF (js/copia-papel.js): solo existe al imprimir, siempre en negro sobre blanco. */
+.cpp { display: none; }
+@media print {
+  .cpp-on, .cpp-on body { background: #fff !important; padding: 0 !important; margin: 0 !important; } .cpp-on body > :not(.cpp) { display: none !important; }
+  .cpp-on .cpp { display: block; color: #000; font-size: 10pt; line-height: 1.35; }
+  .cpp h1 { font-size: 18pt; margin: 0 0 4pt; color: #000; } .cpp h2 { font-size: 13pt; margin: 14pt 0 4pt; color: #000; break-after: avoid; } .cpp h2 small { font-size: 10pt; font-weight: 400; } .cpp p { margin: 0; overflow-wrap: anywhere; } .cpp .cpp-h { margin: 0 0 2pt; }
+  .cpp ol { list-style: none; margin: 0; padding: 0; } .cpp li { display: grid; grid-template-columns: 58pt minmax(0, 1fr) auto; gap: 0 10pt; padding: 4pt 0; border-top: .5pt solid #999; break-inside: avoid; } .cpp time, .cpp .cpp-k { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cpp .cpp-s { color: #444; } .cpp .cpp-f { margin-top: 14pt; color: #444; }
+}
