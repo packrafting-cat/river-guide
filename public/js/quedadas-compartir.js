@@ -5,7 +5,8 @@ import { isTeam } from './equipo.js?v=1';
 import { toNets } from './a-redes.js?v=1';
 
 /** Una web no puede pasarle la imagen a Instagram: en el móvil se abre la cámara de historias, con la imagen ya en la galería. */
-const INSTAGRAM = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'instagram://story-camera' : 'https://www.instagram.com/';
+const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const INSTAGRAM = MOBILE ? 'instagram://story-camera' : 'https://www.instagram.com/';
 const W = 1080, H = 1920, L = 84;
 const BLACK = '850 100px "RG Archivo"', TEXT = '600 100px "RG Archivo Text"';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -70,7 +71,8 @@ const canShare = (file) => { try { return !!navigator.canShare?.({ files: [file]
 /**
  * Ventana para compartir. fresh: recién convocada.
  * group: invitación al grupo, que el servidor solo da a quien ha entrado; sin ella no sale el botón. A quien ya está dentro, se lo abre.
- * WhatsApp no deja llevar el mensaje escrito a un grupo, así que va copiado.
+ * El enlace de un grupo no puede llevar ni mensaje ni imagen: el mensaje va copiado. Con imagen y texto a la vez solo se puede desde
+ * el menú de compartir del móvil («WhatsApp con la imagen»), donde se elige WhatsApp y después el grupo o el chat.
  */
 export function openShare(m, { today, url, section = '', group = '', fresh = false }) {
   const d = document.createElement('dialog'), text = shareText(m, today, url, section);
@@ -79,10 +81,11 @@ export function openShare(m, { today, url, section = '', group = '', fresh = fal
     <h2>${fresh ? '¡Convocada! Ahora, compártela' : 'Compartir la quedada'}</h2>
     <div class="qd-share-in"><canvas role="img" aria-label="Imagen para la historia" width="${W}" height="${H}"></canvas>
       <div class="qd-share-go">
+        ${MOBILE ? '<button type="button" class="btn wa-btn" data-wa disabled>🖼️ <span>WhatsApp con la imagen</span></button>' : ''}
         <button type="button" class="btn qd-ig" data-ig disabled>📸 <span>Historia de Instagram</span></button>
         <a class="btn qd-open" data-open href="${INSTAGRAM}"${INSTAGRAM.startsWith('https') ? ' target="_blank" rel="noopener"' : ''} hidden>↗ <span>Abrir Instagram</span></a>
-        ${group ? `<a class="btn wa-btn" data-group href="${esc(group)}" target="_blank" rel="noopener">👥 <span>Grupo de WhatsApp</span></a>` : ''}
-        <a class="btn${group ? '' : ' wa-btn'}" href="${esc(whatsappUrl(text))}" target="_blank" rel="noopener">💬 <span>Otro chat de WhatsApp</span></a>
+        ${group ? `<a class="btn${MOBILE ? '' : ' wa-btn'}" data-group href="${esc(group)}" target="_blank" rel="noopener">👥 <span>Grupo de WhatsApp</span></a>` : ''}
+        <a class="btn${group || MOBILE ? '' : ' wa-btn'}" data-chat href="${esc(whatsappUrl(text))}" target="_blank" rel="noopener">💬 <span>Otro chat de WhatsApp</span></a>
         <a class="btn qd-fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">👍 <span>Facebook</span></a>
         <button type="button" class="btn" data-copy>🔗 <span>Copiar enlace</span></button>
         ${isTeam() ? '<button type="button" class="btn" data-nets disabled>🗓️ <span>Programar en redes</span></button>' : ''}
@@ -107,6 +110,16 @@ export function openShare(m, { today, url, section = '', group = '', fresh = fal
     const nets = d.querySelector('[data-nets]'); // el equipo: a /admin/redes/, como borrador
     if (nets) { nets.disabled = false; nets.onclick = async () => { nets.disabled = true; say('Preparando el borrador…'); try { await toNets({ kind: 'story', files: [file] }); } catch (e) { say(e.message); nets.disabled = false; } }; }
     ig.disabled = false; down.hidden = false;
+    const wa = d.querySelector('[data-wa]');
+    if (wa && !canShare(file)) { wa.remove(); (toGroup || d.querySelector('[data-chat]')).classList.add('wa-btn'); } else if (wa) {
+      d.querySelector('[data-chat]').hidden = true; // ya se elige el chat en el menú
+      wa.disabled = false;
+      wa.onclick = async () => {
+        const copied = copy(text); // por si WhatsApp recibe la imagen sin el texto
+        try { await navigator.share({ files: [file], text }); } catch (e) { if (e.name !== 'AbortError') { save(); await copied; say('No se ha podido abrir el menú de compartir, así que se ha descargado la imagen.'); } return; }
+        if (await copied) say('Mensaje copiado: si no sale con la imagen, pégalo.');
+      };
+    }
     down.onclick = () => { save(); say('Imagen descargada.'); };
     ig.onclick = async () => {
       const copied = copy(); // sin esperar: el menú de compartir solo se abre justo al pulsar
@@ -114,5 +127,5 @@ export function openShare(m, { today, url, section = '', group = '', fresh = fal
       try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') { save(); say('No se ha podido abrir el menú de compartir, así que se ha descargado la imagen.'); } return; }
       if (await copied) say('Enlace copiado: pégalo en la historia con el adhesivo «Enlace».');
     };
-  }).catch(() => { ig.hidden = true; cv.hidden = true; say('No se ha podido preparar la imagen. Puedes compartir el enlace.'); });
+  }).catch(() => { d.querySelector('[data-wa]')?.remove(); ig.hidden = true; cv.hidden = true; say('No se ha podido preparar la imagen. Puedes compartir el enlace.'); });
 }
