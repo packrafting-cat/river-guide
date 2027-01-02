@@ -41,7 +41,7 @@ function face() {
 /** «Entrar»: con la passkey de este dispositivo, directo; si no, el email y un código (entrar.js). */
 async function enter(b) {
   b.disabled = true;
-  let m; try { m = await import('./entrar.js?v=1'); } catch { b.disabled = false; return; }
+  let m; try { m = await import('./entrar.js?v=3'); } catch { b.disabled = false; return; }
   const free = setTimeout(() => { b.disabled = false; }, 4000);
   const r = await m.entrar({
     status, dentro: check,
@@ -85,7 +85,7 @@ function walk(e, which) {
 async function logout(b) {
   b.disabled = true;
   try {
-    const { call } = await import('./passkey.js?v=3');
+    const { call } = await import('./passkey.js?v=4');
     await call('logout', 'POST', {});
   } catch (x) { b.disabled = false; box.querySelector('.acct-msg').textContent = x.message; return; }
   write(local, 'rg-sin-leer', null); write(local, 'rg-linked', null); write(session, 'rg-mios', null);
@@ -153,7 +153,7 @@ function apply(account) {
 }
 async function check() {
   try {
-    const { call } = await import('./passkey.js?v=3');
+    const { call } = await import('./passkey.js?v=4');
     status = await call('me'); apply(status.account);
   } catch { // sin conexión o con la API caída: se queda como estaba y no se insiste en cada página
     write(session, SEEN, String(Date.now()));

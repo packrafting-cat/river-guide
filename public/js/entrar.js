@@ -1,15 +1,15 @@
 /**
- * La pantalla de «Entrar», la misma en la cabecera, «Mi guía» y la guía de inicio (Sergi, 1/1/2027): el email y un código, tenga cuenta o no.
+ * La pantalla de «Entrar», la misma en la cabecera, «Mi guía» y la guía de inicio (Sergi, 1/1/2027): si en el dispositivo no hay llave, se crea en un toque; quien ya tiene cuenta entra con su email y un código.
  * Antes, probar() intenta la passkey sin enseñar ningún error si no hay (solo Chrome 148 y posteriores). Servidor: functions/_lib/codigo.js.
  */
-import * as passkey from './passkey.js?v=3';
+import * as passkey from './passkey.js?v=4';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const lang = () => document.documentElement.lang.slice(0, 2);
 /** En las vistas previas no hay base de datos: se enseña entero sin enviar nada (entrar-demo.js). */
 const DEMO = /\.river-guide\.pages\.dev$/.test(location.hostname);
 let api = null;
-const load = async () => (api ||= DEMO ? (await import('./entrar-demo.js?v=1')).demo(passkey) : passkey);
+const load = async () => (api ||= DEMO ? (await import('./entrar-demo.js?v=3')).demo(passkey) : passkey);
 
 /** Con la passkey de este dispositivo, en un toque. → true si ha entrado; false si aquí no hay o no se puede saber. */
 export async function probar() {
@@ -22,13 +22,13 @@ export async function probar() {
  */
 export async function entrar({ status = null, extra = '', pintado = () => {}, dentro = () => {} } = {}) {
   let bad = '', now = status;
-  try { if (await probar()) { await dentro(); return { como: 'entra' }; } if (!now) now = DEMO ? { mail: true, signup: true, passkeys: true } : await (await load()).call('me'); } catch (x) { bad = x.message || 'Ahora mismo no se puede entrar. Prueba más tarde.'; }
+  try { if (await probar()) { if (DEMO) { alert('Vista previa: has entrado con la huella. Aquí no queda ninguna sesión abierta.'); return null; } await dentro(); return { como: 'entra' }; } if (!now) now = DEMO ? { mail: true, signup: true, passkeys: true } : await (await load()).call('me'); } catch (x) { bad = x.message || 'Ahora mismo no se puede entrar. Prueba más tarde.'; }
   return new Promise((ok) => {
     const d = document.createElement('dialog'); let r = null;
     d.className = 'push-dialog acct-dialog'; d.setAttribute('aria-labelledby', 'acct-t');
     d.innerHTML = `<form method="dialog" class="pd-close"><button aria-label="Cerrar">×</button></form><div data-in></div>${extra}`;
     d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-    d.onclose = () => { d.remove(); ok(r); }; // cerrar a medias, ya dentro, también es haber entrado
+    d.onclose = () => { d.remove(); if (DEMO && r) alert('Vista previa: ha funcionado. Aquí no queda ninguna sesión abierta.'); ok(DEMO ? null : r); }; // cerrar a medias, ya dentro, también es haber entrado
     document.body.append(d); pintado(d); d.showModal();
     const box = d.querySelector('[data-in]');
     if (bad) { box.innerHTML = `<h2 id="acct-t">Entrar en la guía</h2><p class="en-msg" role="alert">${esc(bad)}</p>`; return; }
@@ -47,7 +47,7 @@ const KIND = {
  * titulo: si la página ya tiene el suyo, '' · foco: pone el cursor en el email.
  */
 export async function montarEntrar(el, { status, alEntrar, dentro = () => {}, titulo = 'Entrar en la guía', foco = false }) {
-  const k = await load(), mail = status.mail !== false, keys = k.supported() && status.passkeys !== false;
+  const k = await load(), mail = status.mail !== false, keys = k.supported() && status.passkeys !== false, silent = await k.silent();
   let email = '', ticket = '';
   const H = (t) => `<h2 id="acct-t" tabindex="-1">${t}</h2>`, MSG = '<p class="en-msg" role="alert"></p>';
   const show = (html) => { el.innerHTML = `<div class="en">${html}</div>`; }, $ = (s) => el.querySelector(s);
@@ -60,30 +60,44 @@ export async function montarEntrar(el, { status, alEntrar, dentro = () => {}, ti
   };
   const on = (s, fn) => { const b = $(s); if (b) b.onclick = act(fn); };
 
+  const entra = async () => { await dentro({ como: 'entra' }); alEntrar({ como: 'entra' }); }, huella = async () => { await k.login(); await entra(); };
+  const legal = (html = '') => `<p class="en-note en-legal">${html}<span>Responsable: Asociación Packrafting.cat.</span> <a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a> · <a href="/aviso-legal/#normas" target="_blank" rel="noopener">Al crear la cuenta aceptas las normas para participar</a></p>`;
+
+  /**
+   * Lo directo primero: si aquí no hay llave, crearla es un toque y ya está dentro (Sergi, 2/1/2027). Nunca se le manda a una ventana de «No hay llaves».
+   * La guía no puede saber si ya tenía cuenta: por eso queda al lado «Ya tengo cuenta», y no se crea sola.
+   */
   function inicio() {
-    const quick = k.known() && keys; // aquí ya se ha entrado alguna vez con passkey: la huella va primero
-    const huella = (cls) => `<button type="button" class="btn${cls}" data-key>${HUELLA}</button>`;
+    const back = keys && !silent && k.known(); // ya entró aquí con la huella, y este navegador no deja probarla sin preguntar
+    if (mail && (!keys || (!back && !status.signup))) { correo(); return; }
     show(`${titulo ? H(titulo) : ''}
-      ${mail ? `<p class="en-lead">Escribe tu email y te enviamos un código. Si aún no tienes cuenta, la creamos. Sin contraseñas.</p>` : '<p class="en-lead">Con la huella, la cara o el PIN de tu dispositivo. Sin contraseña.</p>'}
-      ${quick ? huella(' primary') : ''}
-      ${mail ? `<form novalidate><label for="en-mail">Tu email</label><input id="en-mail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" enterkeyhint="send" value="${esc(email)}"><button class="btn${quick ? '' : ' primary'}">Continuar</button></form>` : ''}
-      ${MSG}
-      ${mail ? '<p class="en-note">Si eres socio, pon el email que diste a la asociación y te reconoceremos.</p>' : ''}
-      ${keys && !quick ? `<details class="en-more"${mail ? '' : ' open'}><summary>Otras formas de entrar</summary>${huella('')}<p class="en-note">¿Te sale un código QR? Escanéalo con el móvil en el que tienes la cuenta. Los dos necesitan el Bluetooth encendido.</p>${status.signup ? '<button type="button" class="btn" data-sin>Crear una cuenta sin email</button><p class="en-note">Sin email, si pierdes el móvil no podremos devolverte la cuenta.</p>' : ''}</details>` : ''}
-      <p class="en-note en-legal">${mail ? '<span>El email se guarda cifrado. Lo usamos para tu cuenta y para avisarte si alguien te apunta en un descenso, y eso puedes quitarlo.</span> ' : ''}<span>Responsable: Asociación Packrafting.cat.</span> <a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a> · <a href="/aviso-legal/#normas" target="_blank" rel="noopener">Al crear la cuenta aceptas las normas para participar</a></p>`);
+      ${back || !status.signup ? `<button type="button" class="btn primary" data-key>${HUELLA}</button>` : `<button type="button" class="btn primary" data-sin>Crear cuenta con la huella</button><p class="en-note">Un toque y ya estás dentro. También vale la cara o el PIN. Sin contraseña.</p>`}
+      ${mail ? `<button type="button" class="btn en-two" data-mail>${back ? 'Entrar con mi email' : 'Ya tengo cuenta o soy socio'}</button>` : back || !status.signup ? '' : `<button type="button" class="btn en-two" data-key>${HUELLA}</button>`}
+      ${MSG}${legal()}`);
+    on('[data-key]', huella);
+    on('[data-sin]', async () => { await k.signup(undefined, k.deviceName()); await dentro({ como: 'nueva' }); alEntrar({ como: 'nueva' }); });
+    // Por si canceló la huella sin querer, o esta pantalla va dentro de otra página y aún no se ha probado.
+    on('[data-mail]', async () => { if (!back && await k.quick()) await entra(); else correo(true); });
+  }
+  function correo(volver = false) {
+    show(`${titulo || volver ? H(volver ? 'Entrar con tu email' : titulo) : ''}<p class="en-lead">Te enviamos un código para entrar. Si aún no tienes cuenta, la creamos.</p>
+      <form novalidate><label for="en-mail">Tu email</label><input id="en-mail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" enterkeyhint="send" value="${esc(email)}"><button class="btn primary">Enviarme el código</button></form>${MSG}
+      <p class="en-note">Si eres socio, pon el email que diste a la asociación y te reconoceremos.</p>
+      <p class="en-links">${keys ? `<button type="button" class="btn-link" data-key>${silent ? 'Usar la llave de otro móvil' : HUELLA}</button>` : ''}${volver ? '<button type="button" class="btn-link" data-back>Volver</button>' : ''}</p>
+      ${legal('<span>El email se guarda cifrado. Lo usamos para tu cuenta y para avisarte si alguien te apunta en un descenso, y eso puedes quitarlo.</span> ')}`);
     const f = $('form');
-    if (f) f.onsubmit = act(async () => {
+    f.onsubmit = act(async () => {
       email = f.elements.email.value.trim();
       if (!email || !f.elements.email.checkValidity()) { f.elements.email.focus(); throw new Error('Revisa el email: parece que no está bien escrito.'); }
-      await mandar(); cifras();
+      await mandar(); cifras(() => correo(volver));
     });
-    on('[data-key]', async () => { await k.login(); await dentro({ como: 'entra' }); alEntrar({ como: 'entra' }); });
-    on('[data-sin]', async () => { await k.signup(undefined, k.deviceName()); await dentro({ como: 'nueva' }); alEntrar({ como: 'nueva' }); });
-    if (foco && f && !quick) f.elements.email.focus();
+    on('[data-key]', huella);
+    if (volver) $('[data-back]').onclick = inicio;
+    if (foco || volver) f.elements.email.focus();
   }
   async function mandar() { ({ ticket } = await k.call('code', 'POST', { email, lang: lang() })); }
 
-  function cifras() {
+  function cifras(atras) {
     show(`${H('Escribe el código')}<p class="en-lead"><span>Lo hemos enviado a</span> <b translate="no">${esc(email)}</b></p>
       <form novalidate><label for="en-code">Código de 6 cifras</label><input id="en-code" class="en-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" enterkeyhint="done"><button class="btn primary">Entrar</button></form>${MSG}
       ${DEMO ? '<p class="en-note en-demo">Vista previa: no se envía nada. El código es 123456.</p>' : ''}
@@ -98,7 +112,7 @@ export async function montarEntrar(el, { status, alEntrar, dentro = () => {}, ti
     });
     i.oninput = () => { if (i.value.replace(/\D/g, '').length === 6 && !f.querySelector('.btn').disabled) f.requestSubmit(); };
     on('[data-again]', async () => { await mandar(); i.value = ''; i.focus(); say('Te hemos enviado otro código. El anterior ya no vale.', true); });
-    $('[data-back]').onclick = inicio; i.focus();
+    $('[data-back]').onclick = atras; i.focus();
   }
 
   /** Ya ha entrado. Lo de la huella es opcional: si falla o no quiere, sigue dentro igual. */

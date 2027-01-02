@@ -3414,13 +3414,8 @@
 "¿Prefieres escribirnos?": "Wolisz do nas napisać?",
 "Si ves algo que no debería estar, dínoslo en": "Jeśli widzisz coś, czego nie powinno tu być, powiedz nam o tym na stronie",
 "o escríbenos. Lo revisamos y, si incumple estas normas, lo quitamos.": "lub napisz do nas. Sprawdzimy to i usuniemy, jeśli narusza te zasady.",
-"Escribe tu email y te enviamos un código. Si aún no tienes cuenta, la creamos. Sin contraseñas.": "Wpisz swój e-mail, a wyślemy Ci kod. Jeśli nie masz jeszcze konta, utworzymy je. Bez haseł.",
 "Tu email": "Twój e-mail",
 "Si eres socio, pon el email que diste a la asociación y te reconoceremos.": "Jeśli należysz do stowarzyszenia, podaj e-mail, który nam zostawiłeś, a rozpoznamy Cię.",
-"Otras formas de entrar": "Inne sposoby logowania",
-"¿Te sale un código QR? Escanéalo con el móvil en el que tienes la cuenta. Los dos necesitan el Bluetooth encendido.": "Widzisz kod QR? Zeskanuj go telefonem, na którym masz konto. Oba urządzenia muszą mieć włączony Bluetooth.",
-"Crear una cuenta sin email": "Utwórz konto bez e-maila",
-"Sin email, si pierdes el móvil no podremos devolverte la cuenta.": "Bez e-maila, jeśli zgubisz telefon, nie będziemy mogli przywrócić Ci konta.",
 "El email se guarda cifrado. Lo usamos para tu cuenta y para avisarte si alguien te apunta en un descenso, y eso puedes quitarlo.": "E-mail przechowujemy w postaci zaszyfrowanej. Służy do Twojego konta i do powiadomień, gdy ktoś doda Cię do spływu, co możesz wyłączyć.",
 "Lo hemos enviado a": "Wysłaliśmy go na",
 "Código de 6 cifras": "6-cyfrowy kod",
@@ -3475,5 +3470,13 @@
 "Fotos del descenso": "Zdjęcia ze spływu",
 "¿Ibas en este descenso?": "Byłeś na tym spływie?",
 "Entra con tu cuenta": "Zaloguj się na swoje konto",
-"y tus fotos saldrán al momento.": "a twoje zdjęcia pojawią się od razu."
+"y tus fotos saldrán al momento.": "a twoje zdjęcia pojawią się od razu.",
+"Crear cuenta con la huella": "Utwórz konto odciskiem palca",
+"Un toque y ya estás dentro. También vale la cara o el PIN. Sin contraseña.": "Jedno dotknięcie i jesteś w środku. Może być też twarz lub PIN. Bez hasła.",
+"Ya tengo cuenta o soy socio": "Mam konto lub należę do stowarzyszenia",
+"Entrar con mi email": "Zaloguj się moim e-mailem",
+"Entrar con tu email": "Logowanie e-mailem",
+"Te enviamos un código para entrar. Si aún no tienes cuenta, la creamos.": "Wyślemy Ci kod do logowania. Jeśli nie masz jeszcze konta, utworzymy je.",
+"Enviarme el código": "Wyślij mi kod",
+"Usar la llave de otro móvil": "Użyj klucza z innego telefonu"
 }

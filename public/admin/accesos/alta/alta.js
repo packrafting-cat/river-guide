@@ -1,5 +1,5 @@
 // Alta de un dispositivo con un enlace de invitación (/admin/accesos/alta/#código).
-import { call, deviceName, register, supported } from '/js/passkey.js?v=3';
+import { call, deviceName, register, supported } from '/js/passkey.js?v=4';
 
 const $ = (s) => document.querySelector(s);
 const code = location.hash.slice(1);

@@ -37,15 +37,15 @@ test('los textos de la cabecera están en todos los idiomas', async () => {
   }
 });
 
-test('la pantalla de «Entrar» está en todos los idiomas y no pregunta si ya hay cuenta ni el alias', async () => {
-  const src = (await readFile(new URL('../public/js/entrar.js', import.meta.url), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-  const texts = [...new Set([...src.matchAll(/>([A-ZÁ¿¡][^<>$`{}]{4,})</g), ...src.matchAll(/(?:Error|say|H)\('([^']+)'/g), ...src.matchAll(/\['([^']+)', '([^']*)'\]/g)].flatMap((m) => m.slice(1)).map((t) => t?.trim()).filter((t) => t && !t.startsWith('Responsable')))];
-  assert.ok(texts.length >= 25 && !texts.some((t) => /alias|Ya tengo cuenta/.test(t)), String(texts.length));
+test('la pantalla de «Entrar» está en todos los idiomas y no pregunta el alias', async () => {
+  const src = (await readFile(new URL('../public/js/entrar.js', import.meta.url), 'utf8')).replace(/^.*(?:DEMO|'unknown').*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const texts = [...new Set([...src.matchAll(/>([A-ZÁ¿¡][^<>$`{}]{4,})</g), ...src.matchAll(/(?:Error|say|H)\('([^']+)'/g), ...src.matchAll(/\['([^']+)', '([^']*)'\]/g)].flatMap((m) => m.slice(1)).map((t) => t?.trim()).filter((t) => t && !t.startsWith('Responsable') && t !== 'NotAllowedError'))];
+  assert.ok(texts.length >= 22 && !texts.some((t) => /alias/.test(t)), String(texts.length));
   for (const l of ['en', 'ca', 'fr', 'it', 'pl']) { const d = JSON.parse(await readFile(new URL(`../public/i18n/${l}.json`, import.meta.url), 'utf8')); for (const t of texts) assert.ok(d[t] || ui3.some((r) => r[0] === t), `${l}: ${t}`); }
 });
 test('la passkey se prueba sin ventana de error, y solo si el navegador sabe hacerlo', async () => {
   const src = await readFile(new URL('../public/js/passkey.js', import.meta.url), 'utf8');
-  assert.match(src, /immediateGet\) return false;/); assert.match(src, /uiMode: 'immediate'/);
+  assert.match(src, /immediateGet/); assert.match(src, /uiMode: 'immediate'/);
 });
 
 test('la derecha de la cabecera va en el HTML, en la portada, en la plantilla y en las compras', async () => {

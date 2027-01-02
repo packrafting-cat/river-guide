@@ -14,7 +14,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } };
 const post = (url, b, keepalive = false) => enviar(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), keepalive }).then(async (r) => ({ ok: r.ok, status: r.status, ...(await r.json().catch(() => ({}))) })).catch(() => ({ ok: false, status: 0, error: 'Sin conexión. Vuelve a intentarlo.' }));
-const passkey = () => import('/js/passkey.js?v=3');
+const passkey = () => import('/js/passkey.js?v=4');
 const PRIVACY = '<a href="/privacidad/" target="_blank" rel="noopener">Privacidad</a>';
 /** Subir fotos de la salida, con el componente de siempre (fotos.js): las de socios salen ya y las demás, cuando el equipo las revisa. */
 async function upload(el, o, { demo, name = '', onDone = () => {} }) {

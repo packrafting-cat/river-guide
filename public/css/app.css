@@ -89,7 +89,7 @@ a { color: var(--accent-ink); }
 .en .en-note { margin: 10px 0 0; font-size: 13px; color: var(--muted, #52656f); } .en .en-legal { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; } .en-demo { padding: 8px 10px; border-radius: 8px; background: #fff3cd; color: #5c4400 !important; }
 .en-more { margin-top: 8px; } .en-more summary { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; } .en-more summary::after { content: '▾'; margin-left: 6px; } .en-more[open] summary::after { content: '▴'; } .acct-dialog:has(:is(.en-code, .en-key, [data-fin])) .acct-more { display: none; } .en-more .en-note + .btn { margin-top: 14px; }
 .en-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; } .en-key { margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: #e7f4f4; color: #12343a; } .en-key p { margin: 0 0 8px; } [data-theme=dark] .en-key { background: #16343b; color: #d9eef0; }
-.en-key .btn-link { width: 100%; text-align: center; color: inherit; }
+.en .en-two { margin-top: 18px; } .en-key .btn-link { width: 100%; text-align: center; color: inherit; }
 .push-dialog.acct-dialog { max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; }
 .acct-more { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 0; } .acct-more a { padding: 10px 0; }
 

@@ -40,14 +40,17 @@ const keep = () => { try { localStorage.setItem(KNOWN, '1'); } catch { /* sin al
 export async function login() {
   try { await enter(); } catch (e) { throw explain(e, false); }
 }
+/** ¿Sabe este navegador decir si hay passkey sin enseñar su ventana? Chrome 148 y posteriores. */
+export async function silent() {
+  const can = supported() && await window.PublicKeyCredential.getClientCapabilities?.().catch(() => null);
+  return !!can?.immediateGet;
+}
 /**
  * Entrar sin preguntar nada si la passkey está en este dispositivo. → false si no hay, se ha cerrado o el navegador no sabe decirlo sin enseñar
  * su ventana de «No hay llaves de acceso». Hay que llamarla al pulsar un botón.
  */
 export async function quick() {
-  if (!supported()) return false;
-  const can = await window.PublicKeyCredential.getClientCapabilities?.().catch(() => null);
-  if (!can?.immediateGet) return false;
+  if (!await silent()) return false;
   try { await enter({ uiMode: 'immediate' }); return true; } catch (e) { if (e.name === 'NotAllowedError') return false; throw explain(e, false); }
 }
 async function enter(more = {}) {

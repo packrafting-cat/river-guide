@@ -394,7 +394,7 @@ test('desde la guía de inicio se crea sin alias: nombre provisional, que se pue
   assert.equal((await go('signup/verify', 'POST', { credential: await dev.create(o.j.publicKey) })).s, 201);
   assert.match((await go('me')).j.account.name, /^Palista \d{4}$/);
   assert.equal((await go('account', 'PUT', { name: 'Marta' })).s, 200); assert.equal((await go('me')).j.account.name, 'Marta');
-  const named = async (alias) => (await browser(env)('signup/options', 'POST', { alias })).j.publicKey.user.name;
+  const named = async (alias) => (await browser(env)('signup/options', 'POST', { alias })).j.publicKey.user.name.replace(' · The River Guide', '');
   assert.equal(await named('ana.garcia'), 'ana.garcia');
   for (const bad of ['600123456', '1234', 'a.com']) assert.match(await named(bad), /^Palista \d{4}$/, bad);
 });
@@ -853,7 +853,7 @@ test('código: crea la cuenta, y desde otro dispositivo entra en la misma sin co
   assert.equal((await one.go('me')).j.account.name, 'marta.puig', 'la primera sesión sigue');
   assert.equal((await two.go('code', 'POST', { email: 'x@example.com' })).s, 409); assert.equal((await byCode(env, sent, 'no vale')).r.s, 400);
   // Guarda la passkey y la próxima vez entra con ella.
-  const dev = await device(), o = await two.go('passkey/options', 'POST', {}); assert.equal((await two.go('passkey/verify', 'POST', { credential: await dev.create(o.j.publicKey), label: 'Móvil' })).s, 201);
+  const dev = await device(), o = await two.go('passkey/options', 'POST', {}); assert.equal(o.j.publicKey.user.name, 'marta.puig · The River Guide'); assert.equal((await two.go('passkey/verify', 'POST', { credential: await dev.create(o.j.publicKey), label: 'Móvil' })).s, 201);
   const again = browser(env); assert.equal((await enter(again, dev)).s, 200); assert.equal((await again('me')).j.account.devices, 1);
   await one.go('logout/otros', 'POST', {}); assert.deepEqual([(await one.go('me')).j.account.devices, (await two.go('me')).j.account, (await again('me')).j.account], [1, null, null]);
   assert.ok(!/example\.com/.test(dumpOf(env)), 'el email no está en claro');
