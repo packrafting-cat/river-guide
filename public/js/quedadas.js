@@ -3,7 +3,7 @@
 import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn, whenOf } from './quedadas-modelo.js?v=3';
 import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=3';
 import { reportButton, reportDialog } from './denuncia.js?v=1';
-import { openShare } from './quedadas-compartir.js?v=5';
+import { openShare } from './quedadas-compartir.js?v=6';
 import { call } from './passkey.js?v=4';
 import { loadIndex, riverKey, sectionHref } from './tramo-existente.js?v=5';
 import { ensureLevels, flowInfo, flowOf } from './flow-levels.js';
