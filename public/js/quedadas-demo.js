@@ -18,13 +18,15 @@ const meets = [
   { ...base, id: 2, sid: 'esera-despues-piramides-perrarua', river: 'Ésera', section: 'Despues Piramides - Perrarua', region: 'Aragón', grade: 'III-IV', day: plusDays(sat, 7), time: '', place: '', who: 'socios', status: 'sure', lead: 'Pol', people: [who(5, 'Pol', { lead: true }), who(6, 'Marta')] },
   { ...base, id: 3, sid: 'esera-campo-silla', river: 'Ésera', section: 'Campo-Silla', region: 'Aragón', grade: 'II-III', day: plusDays(today, -1), time: '10:00', place: 'Playa de Campo', mine: true, lead: 'Tú', people: [who(7, 'Tú', { lead: true, me: true }), who(8, 'Iris'), who(9, 'Nil')] },
 ];
+/** Cuentas que se pueden añadir. */
+const accounts = [[101, 'Aina'], [102, 'Biel', 'Biel Serra'], [103, 'Marina'], [104, 'rius87', 'Marc Oliva']];
 let blocked = [];
 let wants = [{ id: 1, name: 'Iris', start: sat, end: plusDays(sat, 1), zone: 'Cataluña', note: 'Algo de grado II', mine: false }];
 export let role = 'socio';
 export const setRole = (r) => { role = r; };
 
 const meOf = (m) => m.people.find((p) => p.me);
-const view = (m) => { const p = meOf(m); return { ...m, ...(p ? {} : { place: '', map: '', hidden: !!(m.place || m.map) }), mod: false, out: false, me: p ? { ...p } : null }; };
+const view = (m) => { const p = meOf(m); return { ...m, ...(p ? {} : { place: '', map: '', hidden: !!(m.place || m.map) }), mod: role === 'equipo' && !m.mine, out: false, me: p ? { ...p } : null }; };
 const bare = ({ id, sid, river, section, region, kind, grade, day, level, status }) => ({ id, sid, river, section, region, kind, grade, day, level, status });
 const fail = (error) => { throw new Error(error); };
 export const demoNext = () => meets.filter((m) => m.day >= today && ['open', 'sure'].includes(m.status)).sort((a, b) => a.day.localeCompare(b.day)).map(bare);
@@ -32,6 +34,11 @@ export const demoNext = () => meets.filter((m) => m.day >= today && ['open', 'su
 /** Como /api/quedadas, con las mismas comprobaciones (js/quedadas-modelo.js). */
 export async function demoCall(path, method, body, index) {
   const [a = '', b = ''] = path.split('/'), m = meets.find((x) => x.id === Number(a)), member = role === 'socio', mod = role === 'equipo', direct = member || mod;
+  if (b.startsWith('gente')) {
+    const key = (v) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (method === 'GET') { const t = key(new URLSearchParams(b.split('?')[1]).get('q')); return { list: accounts.filter(([, n, f = '']) => key(`${n} ${f}`).includes(t) && !m.people.some((p) => p.name === n)).map(([k, name, ficha = '']) => ({ k, name, ficha })) }; }
+    m.people.push(who(next++, body.name)); return {};
+  }
   if (method === 'GET') {
     const off = (n) => blocked.some((x) => x.name === n), leadName = (x) => x.people.find((p) => p.lead)?.name;
     const wait = meets.filter((x) => x.status === 'pending' && x.day >= today && (mod || x.mine));

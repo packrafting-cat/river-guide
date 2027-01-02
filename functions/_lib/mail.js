@@ -1,6 +1,6 @@
 /**
  * Emails automáticos con Mailjet. Solo los imprescindibles: confirmar una dirección, recuperar una cuenta
- * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js), preguntarle los lunes si tiene fotos de los que no tienen ninguna (_lib/fotos-pedir.js), avisarle una vez al día de las fotos nuevas en las que sale (_lib/fotos-tuyas.js), recordar una sola vez una cuenta a medias (_lib/estuve.js), preguntar a alguien si quiere salir en «Juega en casa» (_lib/home-invites.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
+ * avisar a alguien de que lo han apuntado en un descenso (_lib/companeros-avisos.js) o añadido a una quedada (_lib/quedadas-avisos.js), preguntarle los lunes si tiene fotos de los que no tienen ninguna (_lib/fotos-pedir.js), avisarle una vez al día de las fotos nuevas en las que sale (_lib/fotos-tuyas.js), recordar una sola vez una cuenta a medias (_lib/estuve.js), preguntar a alguien si quiere salir en «Juega en casa» (_lib/home-invites.js), invitar a un socio, darle la bienvenida a su cuenta de @packrafting.cat (los dos los envía a mano una persona responsable
  * desde /admin/socios/), recordarle cuál es, cuando lo pide, y decirle a quien lo pidió que su propuesta está aprobada.
  * Los envíos a mucha gente no van por aquí: se hacen desde info@packrafting.cat.
  *
@@ -14,7 +14,7 @@ export const CAPS = {
   /** Confirmar direcciones e invitar, juntos, no pueden gastar lo reservado para recuperar cuentas. */
   verifyDay: 100,
   /** Por dirección en 24 horas, cada tipo por su lado: confirmar no puede dejar a nadie sin recuperar su cuenta. */
-  address: { verify: 5, recover: 3, code: 8, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, askphotos: 1, yourphotos: 1, alta: 1, home: 2 },
+  address: { verify: 5, recover: 3, code: 8, invite: 3, gwelcome: 3, gremind: 3, approved: 5, companion: 2, meetadd: 4, askphotos: 1, yourphotos: 1, alta: 1, home: 2 },
   /** Por conexión. */
   ipHour: 10,
   /** Códigos para entrar: en un encuentro mucha gente comparte la misma wifi. */
@@ -176,6 +176,15 @@ const COMPANION = {
   it: ['Ti hanno aggiunto a una discesa', 'Ti hanno aggiunto a un nuovo tratto', 'Ti hanno aggiunto a {n} discese', 'Ciao {n},', 'Compari come compagno di discesa su The River Guide:', 'Aggiunto da {w}.', 'Vedi nella guida', 'Non c’eri? Scrivici a info@packrafting.cat e lo correggiamo.', 'Ricevi questa email perché questo avviso è attivo nel tuo account. Puoi disattivarlo in «La mia guida»:', 'Finora usavamo la tua email solo per recuperare l’account. Da adesso la usiamo anche per questo avviso, che puoi disattivare quando vuoi.'],
   pl: ['Dodano Cię do spływu', 'Dodano Cię do nowego odcinka', 'Liczba spływów, do których Cię dodano: {n}', 'Cześć, {n}!', 'Widniejesz wśród uczestników w The River Guide:', 'Dodane przez: {w}.', 'Zobacz w przewodniku', 'To pomyłka? Napisz na info@packrafting.cat, a poprawimy.', 'Dostajesz tę wiadomość, bo to powiadomienie jest włączone na Twoim koncie. Możesz je wyłączyć w „Mój przewodnik”:', 'Do tej pory używaliśmy Twojego e-maila tylko do odzyskiwania konta. Od teraz wysyłamy też takie powiadomienia; możesz je wyłączyć w każdej chwili.'],
 };
+/** Añadido a una quedada: [asunto, frase con {w}, nivel con {g}, botón, qué hacer]. El saludo y el pie, los de COMPANION. */
+const MEET = {
+  es: ['Te han añadido a una quedada', '{w} te ha añadido a esta quedada:', 'Nivel mínimo: grado {g}', 'Ver la quedada', 'Mira el punto de encuentro y lo que hay que llevar. Si no puedes ir, pulsa «No voy» en la quedada.'],
+  en: ['You have been added to a meetup', '{w} has added you to this meetup:', 'Minimum level: grade {g}', 'See the meetup', 'Check the meeting point and what to bring. If you can’t make it, press “Not going” in the meetup.'],
+  ca: ['T’han afegit a una quedada', '{w} t’ha afegit a aquesta quedada:', 'Nivell mínim: grau {g}', 'Veure la quedada', 'Mira el punt de trobada i què cal portar. Si no hi pots anar, prem «No hi vaig» a la quedada.'],
+  fr: ['On vous a ajouté à une sortie', '{w} vous a ajouté à cette sortie :', 'Niveau minimum : classe {g}', 'Voir la sortie', 'Regardez le rendez-vous et le matériel à prévoir. Si vous ne pouvez pas venir, appuyez sur « Je ne viens pas » dans la sortie.'],
+  it: ['Ti hanno aggiunto a un’uscita', '{w} ti ha aggiunto a questa uscita:', 'Livello minimo: grado {g}', 'Vedi l’uscita', 'Guarda il punto d’incontro e cosa portare. Se non puoi venire, premi «Non vengo» nell’uscita.'],
+  pl: ['Dodano Cię do wspólnego wypadu', '{w} dodaje Cię do tego wypadu:', 'Minimalny poziom: stopień {g}', 'Zobacz wypad', 'Sprawdź miejsce zbiórki i co zabrać. Jeśli nie możesz płynąć, naciśnij „Nie płynę” na stronie wypadu.'],
+};
 /** Descensos sin fotos: [asunto, saludo, frase, botón, si no tienes, por qué llega]. */
 const ASK = {
   es: ['¿Tienes fotos de tus descensos?', 'Hola, {n}:', 'Estos descensos en los que sales aún no tienen fotos en The River Guide. Si tienes alguna, súbela desde el móvil:', 'Añadir fotos', 'Si no tienes, no hagas nada: por cada descenso preguntamos tres veces como mucho.', 'Te llega porque sales en estos descensos. Puedes quitar este email en «Mi guía»:'],
@@ -236,6 +245,15 @@ export function compose(kind, lang, url, { name = '', google = '', again = false
       Subject: `${subject} · The River Guide`,
       TextPart: `${hi}\n\n${line}\n\n${list.map((x) => `- ${x.place}${x.rest ? `. ${x.rest}` : ''}`).join('\n')}${more && `\n${more}`}\n\n${button}: ${url}\n\n${wrong}\n\n${first ? `${change}\n\n` : ''}${foot} ${prefs}\n\nPackrafting.cat`,
       HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p><p>${line}</p>${list.map((x) => `<p><b>${esc(x.place)}</b>${x.rest ? `<br>${esc(x.rest)}` : ''}</p>`).join('')}${more && `<p>${more}</p>`}<p><a href="${esc(url)}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p>${wrong}</p>${first ? `<p>${change}</p>` : ''}<p style="${small}">${foot} <a href="${esc(prefs)}">${esc(prefs)}</a></p><p>Packrafting.cat</p></div>`,
+    };
+  }
+  if (kind === 'meetadd') {
+    const l = mailLang(lang), [subject, line, level, button, tip] = MEET[l], hello = COMPANION[l][3], foot = COMPANION[l][8], change = first ? COMPANION[l][9] : '', x = trips[0], hi = hello.replace('{n}', () => name), by = line.replace('{w}', () => x.who), small = 'font-size:14px;color:#52626c';
+    const rest = [`${dayText(x.day, l)}${x.time ? `, ${x.time}` : ''}`, x.level && level.replace('{g}', x.level)].filter(Boolean);
+    return {
+      Subject: `${subject} · The River Guide`,
+      TextPart: `${hi}\n\n${by}\n\n${[x.place, ...rest].join('\n')}\n\n${button}: ${url}\n\n${tip}\n\n${change && `${change}\n\n`}${foot} ${prefs}\n\nPackrafting.cat`,
+      HTMLPart: `<div lang="${l}" style="font:16px/1.5 sans-serif;color:#1d2b33;max-width:520px"><p>${esc(hi)}</p><p>${esc(by)}</p><p><b>${esc(x.place)}</b>${rest.map((r) => `<br>${esc(r)}`).join('')}</p><p><a href="${esc(url)}" style="display:inline-block;background:#0d5f82;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">${button}</a></p><p>${tip}</p>${change && `<p>${change}</p>`}<p style="${small}">${foot} <a href="${esc(prefs)}">${esc(prefs)}</a></p><p>Packrafting.cat</p></div>`,
     };
   }
   if (kind === 'askphotos') {

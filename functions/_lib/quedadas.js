@@ -7,6 +7,8 @@
  * El punto de encuentro, las notas, los coches y el material se borran 30 días después (tidyMeets); /privacidad/ dice ese plazo.
  * Las gotas se calculan al leer (meetRows), como las de los push: solo quedadas con la asistencia confirmada y dos personas o más.
  */
+import { nameKey } from './descents.js';
+import { ensureLinks, roster } from './links.js';
 import { schema } from './push.js';
 import { GOTAS, RULES, coincide, plusDays, todayIn } from '../../public/js/quedadas-modelo.js';
 
@@ -107,6 +109,33 @@ export async function answer(db, m, uid, a, now) {
     ON CONFLICT(meet, uid) DO UPDATE SET answer = ?3, car = ?4, seats = ?5, ride = ?6, lend = ?7, need = ?8 WHERE out = 0`).bind(m.id, uid, a.answer, a.car, a.seats, a.ride, a.lend, a.need, now, RULES.people).run();
   if (!r.meta.changes) return { error: 'Esta quedada ya está completa.', status: 409 };
   return { ok: true, fresh: had?.answer !== a.answer };
+}
+/**
+ * Añadir a alguien: lo hace quien convoca o el equipo (Sergi, 2/1/2027). Solo personas con cuenta, para poder avisarlas.
+ * Fuera: quien ya va, quien se ha bloqueado con quien convoca o con quien añade y, si añade el equipo, a quien ha dicho que no quien convoca.
+ * → [{ k, uid, name, ficha }] k: número de la cuenta para esta búsqueda; el id no sale. ficha: su nombre en la guía, si es público o mira el equipo.
+ */
+async function addable(db, m, by, mod) {
+  await ensureLinks(db);
+  const [rows, { list }, people, a, b] = await Promise.all([db.prepare("SELECT u.rowid AS k, u.id AS uid, u.name, f.companion FROM auth_users u LEFT JOIN account_fichas f ON f.uid = u.id WHERE u.status = 'active' ORDER BY u.name COLLATE NOCASE").all(),
+    roster(db), peopleOf(db, [m.id]), blocksOf(db, m.uid), blocksOf(db, by)]);
+  const no = new Set([m.uid, by, ...a.away, ...b.away, ...people[m.id].filter((p) => !p.out || by !== m.uid).map((p) => p.uid)]), names = new Map(list.filter((c) => c.public || mod).map((c) => [c.id, c.name]));
+  return rows.results.filter((r) => r.name && !no.has(r.uid)).map((r) => ({ k: r.k, uid: r.uid, name: r.name, ficha: names.get(r.companion) || '' }));
+}
+/** Por su alias o por el nombre de su ficha. */
+export async function findPeople(db, m, q, by, mod) {
+  const words = nameKey(q).split(/\s+/).filter(Boolean);
+  if (words.join('').length < 2) return [];
+  return (await addable(db, m, by, mod)).filter((r) => { const t = nameKey(`${r.name} ${r.ficha}`); return words.every((w) => t.includes(w)); }).slice(0, 8)
+    .map(({ k, name, ficha }) => ({ k, name, ficha: nameKey(ficha) === nameKey(name) ? '' : ficha }));
+}
+/** Entra como «va». El nombre tiene que ser el que se ha visto: así un número viejo no añade a otra persona. */
+export async function addPerson(db, m, { k, name }, by, mod, now) {
+  const p = (await addable(db, m, by, mod)).find((r) => r.k === k && r.name === name);
+  if (!p) return { error: 'No se ha podido completar. Recarga la página.', status: 409 };
+  const r = await db.prepare(`INSERT INTO meet_people (meet, uid, answer, created) SELECT ?1, ?2, 'yes', ?3 WHERE (SELECT COUNT(*) FROM meet_people WHERE meet = ?1 AND out = 0) < ?4
+    ON CONFLICT(meet, uid) DO UPDATE SET answer = 'yes', out = 0 WHERE out = 1`).bind(m.id, p.uid, now, RULES.people).run();
+  return r.meta.changes ? { uid: p.uid, name: p.name } : { error: 'Esta quedada ya está completa.', status: 409 };
 }
 /** Quien convoca dice quién fue. Se puede corregir durante un mes. */
 export async function attendance(db, m, uids, now) {

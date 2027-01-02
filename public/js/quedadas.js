@@ -1,7 +1,7 @@
 // /quedadas/: «Hoy vamos a remar el río…». Convocar (exprés: tramo y día), apuntarse, coches y material, quién fue y «Tengo ganas de remar».
 // Reglas y textos: quedadas-modelo.js · servidor: functions/api/quedadas/ · nombres y textos de la gente: translate="no".
 import { ANYWHERE, GOTAS, GRADES, LIMITS, RULES, STATUS, calendarUrl, carsOf, daysTo, firstDay, leadOf, longDay, plusDays, shortDay, todayIn, whenOf } from './quedadas-modelo.js?v=3';
-import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=3';
+import { demoCall, demoOn, role, setRole } from './quedadas-demo.js?v=4';
 import { reportButton, reportDialog } from './denuncia.js?v=1';
 import { openShare } from './quedadas-compartir.js?v=6';
 import { call } from './passkey.js?v=4';
@@ -13,7 +13,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const own = (v, tag = 'span') => `<${tag} translate="no">${esc(v)}</${tag}>`; // no se traduce
 const lang = window.RG_LANG === 'en' ? 'en-GB' : window.RG_LANG || 'es'; // las fechas salen ya en el idioma de la página
 const demo = demoOn(), today = todayIn(), q = new URLSearchParams(location.search);
-let data = null, index = [], picked = null, open = Number(q.get('q')) || 0, answering = 0, editing = 0, wantOpen = false, newOpen = false; // newOpen: el formulario, abierto en el móvil
+let data = null, index = [], picked = null, open = Number(q.get('q')) || 0, answering = 0, editing = 0, adding = 0, wantOpen = false, newOpen = false; // newOpen: el formulario, abierto en el móvil
 
 async function api(path = '', method = 'GET', body) {
   if (demo) return demoCall(path, method, body, index);
@@ -65,6 +65,24 @@ function search() {
   box.innerHTML = list.length ? list.map(([, , s]) => `<button type="button" data-act="pick" data-sid="${esc(s.id)}">${own(s.r, 'b')}<small translate="no">${esc([s.s, s.g, s.rg || s.c].filter(Boolean).join(' · '))}</small></button>`).join('') : '<p class="qd-small">No encontramos ese río en la guía.</p>';
 }
 
+/** Añadir gente: busca entre las cuentas, por alias o por el nombre de su ficha. */
+let asked = 0;
+function searchPeople(el) {
+  const text = el.value.trim(), id = el.closest('[data-id]').dataset.id, n = ++asked, box = el.closest('.qd-add').querySelector('.qd-hits');
+  clearTimeout(searchPeople.t);
+  if (text.length < 2) { box.innerHTML = ''; return; }
+  searchPeople.t = setTimeout(async () => {
+    const put = (html) => { if (n === asked && box.isConnected) box.innerHTML = html; };
+    try {
+      const { list } = await api(`${id}/gente?q=${encodeURIComponent(text)}`);
+      put(list.length ? list.map((p) => `<button type="button" data-act="addone" data-k="${p.k}" data-name="${esc(p.name)}"><span>${own(p.name, 'b')}${p.ficha ? `<small translate="no">${esc(p.ficha)}</small>` : ''}</span><span class="qd-plus">Añadir</span></button>`).join('') : '<p class="qd-small">No encontramos a nadie más con ese nombre. Necesita una cuenta en la guía: pásale el enlace con «Compartir».</p>');
+    } catch (e) { put(`<p class="qd-small">${esc(e.message)}</p>`); }
+  }, 250);
+}
+const addBox = (m) => (!live(m) || !(m.mine || m.mod) ? '' : adding !== m.id ? '<p class="qd-addline"><button type="button" class="btn-link" data-act="add">+ Añadir a alguien</button></p>'
+  : `<div class="qd-add qd-form"><label><span>Añadir a alguien</span><input type="search" class="qd-who" autocomplete="off" spellcheck="false" maxlength="60" placeholder="Nombre o alias"></label><div class="qd-hits" aria-live="polite"></div>
+    <div class="qd-acts"><span class="qd-small">Le avisamos en la guía y por email.</span><button type="button" class="btn qd-quiet" data-act="noadd">Cerrar</button></div></div>`);
+
 // ------------------------------------------------------------------ quedadas
 /** Caudal de ahora: solo dice algo de una salida de hoy, mañana o pasado. */
 function flow(m) {
@@ -104,7 +122,7 @@ function actions(m) {
   if (m.out) return '<p class="qd-small">Quien convoca ha dicho que esta vez no puedes ir.</p>';
   if (answering === m.id) return answerForm(m);
   if (m.mine) return `<div class="qd-acts"><button type="button" class="btn primary" data-act="share">Compartir</button>${m.cars || m.lending ? '<button type="button" class="btn" data-act="answer">Mi coche y material</button>' : ''}</div>`;
-  if (m.who === 'socios' && !data.me.member) return `<div class="qd-acts"><span class="qd-small">Esta quedada es solo para socios.</span>${share}</div>`;
+  if (m.who === 'socios' && !data.me.member && !m.me) return `<div class="qd-acts"><span class="qd-small">Esta quedada es solo para socios.</span>${share}</div>`;
   if (m.me) return `<div class="qd-acts"><span class="qd-going">${m.me.answer === 'yes' ? '✓ Vas' : 'Quizás vas'}</span><button type="button" class="btn" data-act="answer">Cambiar</button><button type="button" class="btn qd-quiet" data-act="leave">No voy</button>${share}</div>`;
   return `<div class="qd-acts"><button type="button" class="btn primary" data-act="go">Me apunto</button><button type="button" class="btn" data-act="maybe">Quizás</button>${share}</div>`;
 }
@@ -115,7 +133,7 @@ function details(m) {
       ${m.gear ? `<div><dt>Material obligatorio</dt><dd>${own(m.gear)} · <a href="/material/#equipo" target="_blank" rel="noopener">Ver material</a></dd></div>` : ''}
       ${m.note ? `<div><dt>Notas</dt><dd class="qd-note">${own(m.note)}</dd></div>` : ''}
       ${cars ? `<div><dt>Coches</dt><dd><b>${cars.cars}</b> <span>${cars.cars === 1 ? 'coche' : 'coches'}</span> · <b>${cars.seats}</b> <span>${cars.seats === 1 ? 'plaza libre' : 'plazas libres'}</span>${cars.riders ? ` · <b>${cars.riders}</b> <span>${cars.riders === 1 ? 'persona busca sitio' : 'personas buscan sitio'}</span>` : ''}</dd></div>` : ''}</dl>
-    ${m.people.length ? `<ul class="qd-people">${m.people.map((p) => person(p, m)).join('')}</ul>` : ''}
+    ${m.people.length ? `<ul class="qd-people">${m.people.map((p) => person(p, m)).join('')}</ul>` : ''}${addBox(m)}
     <p class="qd-links">${s ? `<a href="${esc(sectionHref(s))}">Ficha del tramo</a>` : ''}<a href="${esc(calendarUrl(m, urlOf(m)))}" target="_blank" rel="noopener">Añadir a mi calendario</a>${m.people.some((p) => !p.me) || !m.mine ? '<button type="button" class="btn-link qd-soft" data-act="report">Denunciar o bloquear</button>' : ''}</p>
     ${live(m) && (m.mine || m.mod) ? `<div class="qd-acts qd-lead">${m.mine ? `<button type="button" class="btn" data-act="${m.status === 'sure' ? 'unsure' : 'sure'}">${m.status === 'sure' ? 'Vuelve a buscar gente' : '✅ Sale seguro'}</button><button type="button" class="btn" data-act="edit">Cambiar datos</button>` : ''}<button type="button" class="btn qd-quiet" data-act="cancel">Cancelar la quedada</button></div>` : ''}`;
 }
@@ -199,6 +217,9 @@ const ACTS = {
   async unsure(b, m) { await api(`${m.id}/estado`, 'POST', { status: 'open' }); open = m.id; await reload('Hecho. Avisamos a quien va.'); },
   async cancel(b, m) { if (!confirm('¿Cancelar la quedada? Avisaremos a quien va. No se puede deshacer.')) return; await api(`${m.id}/estado`, 'POST', { status: 'cancelled' }); await reload('Quedada cancelada.'); },
   async out(b, m) { if (!confirm('¿Decirle que esta vez no puede venir? No podrá volver a apuntarse.')) return; await api(`${m.id}/fuera`, 'POST', { who: Number(b.dataset.k) }); open = m.id; await reload('Hecho.'); },
+  add: (b, m) => { adding = open = m.id; render(); $(`#q-${m.id} .qd-who`)?.focus(); },
+  noadd: (b, m) => { adding = 0; open = m.id; render(); },
+  async addone(b, m) { await api(`${m.id}/gente`, 'POST', { k: Number(b.dataset.k), name: b.dataset.name }); open = m.id; await reload('Añadido a la quedada. Le avisamos.'); $(`#q-${m.id} .qd-who`)?.focus(); },
   report: (b, m) => reportDialog({ what: `Quedada ${m.id} · ${m.river} · ${m.day}`, quote: [m.place, m.gear, m.note].filter(Boolean).join(' · '), sid: m.sid, url: `/quedadas/?q=${m.id}`, send: demo && (() => {}),
     people: m.people.filter((p) => !p.me).map((p) => ({ id: p.k, name: p.name })), block: async (k) => { await api('bloqueos', 'POST', { meet: m.id, who: Number(k) }); await load(); } }),
   reportwant: (b) => { const w = data.wants.find((x) => x.id === Number(b.dataset.w)); reportDialog({ what: `«Tengo ganas de remar» ${w.id}`, quote: w.note, url: '/quedadas/#ganas', send: demo && (() => {}), people: [{ id: w.id, name: w.name }], block: async (id) => { await api('bloqueos', 'POST', { want: Number(id) }); await load(); } }); },
@@ -228,10 +249,10 @@ root.addEventListener('submit', async (e) => {
   b.disabled = true; err.hidden = true;
   try { await SEND[f.dataset.form](f, byId(f.closest('[data-id]')?.dataset.id)); } catch (x) { err.textContent = x.message; err.hidden = false; } finally { b.disabled = false; }
 });
-root.addEventListener('input', (e) => { if (e.target.id === 'qd-q') search(); });
+root.addEventListener('input', (e) => { if (e.target.id === 'qd-q') search(); else if (e.target.matches('.qd-who')) searchPeople(e.target); });
 root.addEventListener('change', (e) => {
   const t = e.target;
-  if (t.name === 'role') { setRole(t.value); answering = editing = 0; load().then(() => render({ fresh: true })); }
+  if (t.name === 'role') { setRole(t.value); answering = editing = adding = 0; load().then(() => render({ fresh: true })); }
   else if (t.name === 'day') { const d = t.form.elements.date, h = $('#qd-h', t.form); if (h) h.textContent = { [today]: 'Hoy vamos a remar…', other: 'Vamos a remar…' }[t.value] || 'Mañana vamos a remar…'; d.hidden = t.value !== 'other'; if (!d.hidden) { d.focus(); try { d.showPicker?.(); } catch { /* sin selector */ } } }
   else if (t.name === 'car') conditions(t.form);
 });

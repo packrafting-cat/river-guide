@@ -84,7 +84,7 @@ export async function montarEntrar(el, { status, alEntrar, dentro = () => {}, ti
       <form novalidate><label for="en-mail">Tu email</label><input id="en-mail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" enterkeyhint="send" value="${esc(email)}"><button class="btn primary">Enviarme el código</button></form>${MSG}
       <p class="en-note">Si eres socio, pon el email que diste a la asociación y te reconoceremos.</p>
       <p class="en-links">${keys ? `<button type="button" class="btn-link" data-key>${silent ? 'Usar la llave de otro móvil' : HUELLA}</button>` : ''}${volver ? '<button type="button" class="btn-link" data-back>Volver</button>' : ''}</p>
-      ${legal('<span>El email se guarda cifrado. Lo usamos para tu cuenta y para avisarte si alguien te apunta en un descenso, y eso puedes quitarlo.</span> ')}`);
+      ${legal('<span>El email se guarda cifrado. Lo usamos para tu cuenta y para avisarte si alguien te apunta en un descenso o una quedada, y eso puedes quitarlo.</span> ')}`);
     const f = $('form');
     f.onsubmit = act(async () => {
       email = f.elements.email.value.trim();

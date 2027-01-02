@@ -74,7 +74,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload, exit, open = 
   if (show) { show = false; setTimeout(() => el.scrollIntoView({ block: 'center' })); }
 
   if (confirmCode) {
-    el.innerHTML = `<h2>👤 Confirmar tu email</h2><p class="ac-warn"><b>⚠️ Falta un paso:</b> <span>pulsa el botón para confirmar tu email.</span></p><p>Lo usaremos para que puedas recuperar tu cuenta y para avisarte cuando alguien te apunte en un descenso. El aviso se puede quitar en «Mi guía».</p><button type="button" class="btn primary" data-confirm>Confirmar mi email</button>${msg}`;
+    el.innerHTML = `<h2>👤 Confirmar tu email</h2><p class="ac-warn"><b>⚠️ Falta un paso:</b> <span>pulsa el botón para confirmar tu email.</span></p><p>Lo usaremos para que puedas recuperar tu cuenta y para avisarte cuando alguien te apunte en un descenso o una quedada. El aviso se puede quitar en «Mi guía».</p><button type="button" class="btn primary" data-confirm>Confirmar mi email</button>${msg}`;
     on('[data-confirm]', async () => {
       const code = confirmCode;
       try { await call('email/confirm', 'POST', { code, lang: lang() }); } catch (x) { if (x.status !== 410 && x.status !== 409) throw x; confirmCode = ''; return again(x.message); }
@@ -95,7 +95,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload, exit, open = 
     const use = async (fn) => { try { await fn(); } catch (x) { if (x.status !== 410) throw x; member = ''; guest = null; await again(x.message); return false; } return true; };
     if (a) {
       el.innerHTML = `<h2>👤 Tu cuenta de socio</h2><p>Ya tienes una cuenta abierta aquí:</p><p><b>${esc(a.name)}</b></p>
-        <p>Únela a esta invitación y constará que eres socio.</p>${a.staff || a.email || !guest.email ? '' : `<p>Tu email quedará guardado para recuperar la cuenta: <b>${esc(guest.email)}</b></p><p>Te avisaremos también ahí cuando alguien te apunte en un descenso. Puedes quitarlo en «Mi guía».</p>`}
+        <p>Únela a esta invitación y constará que eres socio.</p>${a.staff || a.email || !guest.email ? '' : `<p>Tu email quedará guardado para recuperar la cuenta: <b>${esc(guest.email)}</b></p><p>Te avisaremos también ahí cuando alguien te apunte en un descenso o una quedada. Puedes quitarlo en «Mi guía».</p>`}
         <button type="button" class="btn primary" data-unite>Unir a mi cuenta</button><p><button type="button" class="btn-link" data-logout>No soy yo: salir de esta cuenta</button></p>${msg}`;
       on('[data-unite]', async () => { if (await use(() => call('register/join', 'POST', { invite: member }))) await done('Hecho: tu cuenta ya es de socio.'); });
       on('[data-logout]', async () => { await call('logout', 'POST', {}); await again(); });
@@ -104,7 +104,7 @@ export function mountAccount(el, { unlinked = 0, own = [], reload, exit, open = 
     el.innerHTML = `<h2>👤 Tu cuenta de socio</h2><p>Ya está preparada. Acepta y tu dispositivo te pedirá la huella, la cara o el PIN: así entrarás siempre, sin contraseña.</p>
       <form class="ac-new"><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(guest.name)}"></label><button class="btn primary">Aceptar y crear mi cuenta</button></form>
       <p class="muted">Con este nombre saldrás en la guía cuando elijas aparecer.</p>
-      ${guest.email ? '<p class="muted">Guardaremos tu email, cifrado, para que puedas recuperar la cuenta y para avisarte cuando alguien te apunte en un descenso. El aviso se puede quitar en «Mi guía».</p>' : ''}
+      ${guest.email ? '<p class="muted">Guardaremos tu email, cifrado, para que puedas recuperar la cuenta y para avisarte cuando alguien te apunte en un descenso o una quedada. El aviso se puede quitar en «Mi guía».</p>' : ''}
       <p><a href="/privacidad/">Política de privacidad</a> · <a href="/aviso-legal/#normas">Al crear la cuenta aceptas las normas para participar</a></p>
       <p><button type="button" class="btn" data-login>Ya tengo cuenta: entrar</button></p>${msg}`;
     const f = $('form');
@@ -161,9 +161,9 @@ export function mountAccount(el, { unlinked = 0, own = [], reload, exit, open = 
       ${a.staff ? '' : `<form class="set-row ac-new" data-name hidden novalidate><label>Nombre o alias<input name="name" maxlength="40" autocomplete="nickname" value="${esc(a.name)}"></label><button class="btn primary">Guardar</button></form>`}`)}
     ${group('Acceso y recuperación', `${a.google ? row('Tu cuenta de Packrafting.cat', `<b translate="no">${esc(a.google.address)}</b>${a.google.help ? '<p>Hemos avisado al equipo: te ayudarán a entrar.</p>' : ''}`, a.google.help ? '' : '<button type="button" class="btn-link" data-google>No puedo entrar en ella</button>') : ''}
       ${a.staff ? '<div class="set-row"><p>Tu acceso también es de administración: tus dispositivos se gestionan en <a href="/admin/accesos/">Accesos</a>.</p></div>' : `${!state.mail ? '' : a.email ? row('Email para entrar', `<b translate="no">${esc(a.email)}</b>`, '<button type="button" class="btn-link" data-nomail>Quitar</button>')
-    : '<div class="set-row is-col"><div><small>Email para entrar</small><p>Opcional. Con él podrás entrar desde cualquier dispositivo. Se guarda cifrado. También te avisaremos ahí cuando alguien te apunte en un descenso, y puedes quitarlo.</p></div><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form></div>'}
+    : '<div class="set-row is-col"><div><small>Email para entrar</small><p>Opcional. Con él podrás entrar desde cualquier dispositivo. Se guarda cifrado. También te avisaremos ahí cuando alguien te apunte en un descenso o una quedada, y puedes quitarlo.</p></div><form class="ac-new" data-mail novalidate><label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label><button class="btn">Guardar</button></form></div>'}
       <div data-devices></div>`}`)}
-    ${a.email ? group('Avisos por email', `${toggle('data-crewmail', a.mailCompanion, 'Avísame por email cuando me apunten en un descenso')}${toggle('data-photomail', a.mailPhotos, 'Pregúntame por email si tengo fotos de mis descensos sin fotos')}${toggle('data-tuyasmail', a.mailTuyas, 'Avísame por email cuando haya fotos nuevas en las que salgo')}`) : ''}
+    ${a.email ? group('Avisos por email', `${toggle('data-crewmail', a.mailCompanion, 'Avísame por email cuando me apunten en un descenso o una quedada')}${toggle('data-photomail', a.mailPhotos, 'Pregúntame por email si tengo fotos de mis descensos sin fotos')}${toggle('data-tuyasmail', a.mailTuyas, 'Avísame por email cuando haya fotos nuevas en las que salgo')}`) : ''}
     ${group('Salir', `${row('', '<p>Cierra tu cuenta solo en este dispositivo.</p>', '<button type="button" class="btn" data-logout>Salir</button>')}${a.staff ? '' : row('', '<p>¿Has perdido un móvil o has entrado en uno que no es tuyo?</p>', '<button type="button" class="btn-link" data-others>Salir en los demás</button>')}
       ${a.staff ? '' : '<details class="set-row is-col"><summary>Borrar mi cuenta</summary><p>Se borran tu nombre, tus fotos privadas, tus dispositivos, tus votos y las propuestas de fotos o de perfil sin revisar. Lo demás que has aportado se queda en la guía sin tu nombre. No se puede deshacer.</p><button type="button" class="btn danger" data-delete>Borrar mi cuenta para siempre</button></details>'}`)}`;
   on('[data-link]', async () => { await call('link', 'POST', { cid: cid(), proposals: saved() }); tried(saved().map((x) => x.id)); await again('Hecho: ya están en tu cuenta.'); });
