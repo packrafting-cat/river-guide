@@ -43,3 +43,13 @@ test('el archivo se escribe como texto y el publicado no está vacío', async ()
   assert.equal(typeof sent, 'string'); assert.ok(JSON.parse(sent).length > 50);
   assert.ok(JSON.parse(readFileSync(`${dir}/data/quedadas-hechas.json`, 'utf8')).length > 50);
 });
+
+test('foto: la de la expedición, la del primer tramo que tenga o la de su ficha; sin ninguna, nada', () => {
+  const two = ['x', 'y'], base = { expeditions: [], sections: [], people: [{ id: 'x', name: 'X' }, { id: 'y', name: 'Y' }] };
+  const one = (calendar, o = {}) => pastMeets({ ...base, calendar, ...o })[0];
+  assert.equal(one([e('2026-01-03', 'A', two), e('2026-01-03', 'B', two, { im: 'b.jpg' })]).im, 'b.jpg');
+  assert.equal(one([e('2026-01-03', 'A', two)], { cover: (id) => (id === 'A' ? 'ficha.jpg' : null) }).im, 'ficha.jpg');
+  assert.equal('im' in one([e('2026-01-03', 'A', two)]), false);
+  const trip = { id: 't', name: 'T', status: 'hecha', start: '2026-01-03', end: '2026-01-04', image: 'exp.jpg', countries: ['España'], sections: [], companions: [] };
+  assert.equal(one([e('2026-01-03', 'A', two, { im: 'a.jpg' })], { expeditions: [trip] }).im, 'exp.jpg');
+});
