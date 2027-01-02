@@ -18,6 +18,7 @@ import { MAIL_TABLES, dayText, mailLang, mailReady, sendMail } from './mail.js';
 import { notifyAdmins, pushTo, saveMessage, schema } from './push.js';
 
 export const KIND = 'companeros';
+const KIND_MAIL = 'companion';
 const WAIT = 10 * 6e4; // por si se añaden varios seguidos
 const PEOPLE = 2; // por llamada: D1 limita las consultas de cada petición
 const MAX_MAILS = 40; // al día, para dejar sitio a los de confirmar y recuperar cuentas
@@ -119,19 +120,21 @@ export function newsText(rows) {
   return { title: `🛶 Te han apuntado en ${n} descensos`, body: `${rows.slice(0, 3).map(place).join(' / ')}${more > 0 ? ` y ${more} más` : ''}.`, url: '/mi/' };
 }
 
-async function mailTo(db, env, uid, rows, url, origin) {
-  const pref = mailReady(env) && rows.length && await db.prepare('SELECT u.name, m.lang, m.uid IS NULL AS first FROM auth_users u LEFT JOIN mail_avisos m ON m.uid = u.id WHERE u.id = ? AND COALESCE(m.companion, 1) = 1').bind(uid).first();
+/** Un email a una cuenta, si tiene dirección y no ha quitado «cuando me apunten en un descenso o una quedada». kind: «companion» o «meetadd», cada uno con su tope al día. */
+export async function mailPerson(db, env, uid, kind, url, origin, data) {
+  await ensureNews(db);
+  const pref = mailReady(env) && await db.prepare('SELECT u.name, m.lang, m.uid IS NULL AS first FROM auth_users u LEFT JOIN mail_avisos m ON m.uid = u.id WHERE u.id = ? AND COALESCE(m.companion, 1) = 1').bind(uid).first();
   if (!pref) return 'no';
   for (const q of [...EMAIL_TABLES, ...MAIL_TABLES]) await db.prepare(q).run();
   const saved = await db.prepare('SELECT enc FROM auth_emails WHERE user_id = ?').bind(uid).first();
   if (!saved) return 'no';
   const t = Math.floor(Date.now() / 1000);
-  if ((await db.prepare("SELECT COUNT(*) AS n FROM mail_log WHERE kind = 'companion' AND at >= ?").bind(t - (t % 86400)).first()).n >= MAX_MAILS) return 'full';
+  if ((await db.prepare("SELECT COUNT(*) AS n FROM mail_log WHERE kind = ? AND at >= ?").bind(kind, t - (t % 86400)).first()).n >= MAX_MAILS) return 'full';
   const to = await openEmail(env, saved.enc, uid), [who] = await indexes(env, to);
   // Sin idioma guardado, el de la lista de socios.
   const lang = pref.lang || (await db.prepare('SELECT lang FROM socios WHERE uid = ? LIMIT 1').bind(uid).first().catch(() => null))?.lang;
-  const r = await sendMail(db, env, { kind: 'companion', to, who, lang, url: origin + url, t, notify: (m) => notifyAdmins(db, m),
-    data: { name: pref.name, trips: rows.map((r) => ({ place: place(r), day: dayOf(r), who: r.who, fresh: !!r.fresh })), prefs: `${origin}/mi/#cuenta`, first: !!pref.first } });
+  const r = await sendMail(db, env, { kind, to, who, lang, url: origin + url, t, notify: (m) => notifyAdmins(db, m),
+    data: { name: pref.name, ...data, prefs: `${origin}/mi/#cuenta`, first: !!pref.first } });
   if (r === 'sent' && pref.first) await startMailPref(db, uid, lang);
   return r;
 }
@@ -167,7 +170,8 @@ export const newsTick = quietly(async (db, env, origin, now = new Date()) => {
       const subs = (await db.prepare('SELECT endpoint, kinds FROM subs WHERE uid = ? LIMIT 5').bind(uid).all()).results;
       await pushTo(db, subs.filter((s) => kindsOf(s.kinds).includes(KIND)).map((s) => s.endpoint), mid, { targeted: true });
     } catch (e) { console.error('avisos a compañeros:', e?.message); }
-    await mailTo(db, env, uid, rows.filter((r) => r.mail), m.url, origin).catch((e) => console.error('email a compañero:', e?.name));
+    const mail = rows.filter((r) => r.mail);
+    if (mail.length) await mailPerson(db, env, uid, KIND_MAIL, m.url, origin, { trips: mail.map((r) => ({ place: place(r), day: dayOf(r), who: r.who, fresh: !!r.fresh })) }).catch((e) => console.error('email a compañero:', e?.name));
   }
   return true;
 });

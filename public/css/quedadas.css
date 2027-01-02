@@ -51,9 +51,12 @@
 .qd-seg label span{flex:1;display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px 8px;border-radius:9px;text-align:center;font-size:14px;font-weight:600;line-height:1.2;color:#40525e}
 .qd-seg input:checked+span{background:#fff;color:#0b2230;box-shadow:0 1px 3px rgba(10,30,45,.2)}
 .qd-seg input:focus-visible+span{outline:3px solid var(--accent)}
-#qd-res{display:grid}
-#qd-res button{display:block;width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-#qd-res small,.qd-sel small{display:block;color:var(--muted);font-size:13px}
+#qd-res,.qd-hits{display:grid}
+.qd-hits button{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:48px}.qd-hits .qd-plus{flex:none;color:var(--accent-ink);font-size:14px;font-weight:600}:root[data-theme=dark] .qd-plus{color:#7fd6cf}
+.qd-addline{padding-top:4px;border-top:1px solid var(--line)}.qd-addline .btn-link{min-height:44px;font-size:14px;font-weight:600}
+.qd-add{padding:12px 0;border-top:1px solid var(--line)}.qd-add .qd-acts{justify-content:space-between}
+:is(#qd-res,.qd-hits) button{display:block;width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#qd-res small,.qd-hits small,.qd-sel small{display:block;color:var(--muted);font-size:13px}
 .qd-sel{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:#e6f6f5}
 .qd-sel b{font-size:19px}
 

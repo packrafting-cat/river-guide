@@ -5,10 +5,11 @@
  */
 import { accountId } from './accounts.js';
 import { KEEP_DAYS, kindsOf, record } from './avisos.js';
+import { mailPerson } from './companeros-avisos.js';
 import { noticeNew } from './avisos-equipo.js';
 import { blocksOf, ensureMeets, peopleOf } from './quedadas.js';
 import { pushTo, saveMessage, schema } from './push.js';
-import { longDay, plusDays, titleOf, todayIn } from '../../public/js/quedadas-modelo.js';
+import { GRADES, longDay, plusDays, titleOf, todayIn } from '../../public/js/quedadas-modelo.js';
 
 const BATCH = 20, KIND = 'quedadas';
 const quietly = (fn) => async (...a) => { try { return await fn(...a); } catch (e) { console.error('avisos de quedadas:', e?.message); return null; } };
@@ -62,6 +63,13 @@ export const tellTeam = quietly((db, m, name, what = 'new') => noticeNew(db, { t
 export const tellReviewed = quietly((db, m, ok, note = '') => send(db, [m.uid], ok ? { title: '✅ Tu quedada ya está publicada', body: `${about(m)}. Compártela para que se apunte gente.`, url: meetPath(m.id) }
   : { title: '🛶 No hemos publicado tu quedada', body: `${about(m)}.${note ? ` ${note}` : ' Si tienes dudas, escríbenos.'}`, url: '/quedadas/' }));
 export const tellOut = quietly((db, m, uid) => send(db, [uid], { title: '🛶 No puedes ir a esta quedada', body: `Quien convoca ha dicho que esta vez no: ${about(m)}. Hay más quedadas en la guía.`, url: '/quedadas/' }));
+/** Quien convoca o el equipo (by) añade a alguien (p): a esa persona, campana, push y email (Sergi, 2/1/2027); si lo hace el equipo, también se le dice a quien convoca. */
+export async function tellAdded(db, env, m, p, by, origin) {
+  const who = by.name || 'El equipo', url = meetPath(m.id);
+  await quietly(send)(db, [p.uid], { title: '🛶 Te han añadido a una quedada', body: `${m.river} · ${m.section}, ${dayTime(m)}.${m.level ? ` Nivel mínimo: grado ${GRADES[m.level]}.` : ''} Te añade ${who}. Si no puedes ir, dilo en la quedada.`, url });
+  if (by.id !== m.uid) await quietly(send)(db, [m.uid], { title: `🛶 ${who} ha añadido a ${p.name}`, body: about(m), url });
+  await quietly(mailPerson)(db, env, p.uid, 'meetadd', url, origin, { trips: [{ place: `${m.river} · ${m.section}`, day: m.day, time: m.time, who: who, level: GRADES[m.level] }] });
+}
 /** Cambios que afectan a quien va: día, hora, sitio o estado. by: quien lo cambia. */
 export const tellChange = quietly(async (db, m, what, by) => {
   const title = { cancelled: '❌ Quedada cancelada', sure: '✅ La quedada sale seguro', open: '🛶 La quedada vuelve a buscar gente', moved: '🕑 Cambia la quedada' }[what];

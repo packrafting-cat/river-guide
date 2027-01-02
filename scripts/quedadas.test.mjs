@@ -5,7 +5,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { onRequest as api } from '../functions/api/quedadas/[[path]].js';
 import { ensureAuth, openSession } from '../functions/_lib/auth.js';
 import { deleteAccount } from '../functions/_lib/accounts.js';
-import { EMAIL_TABLES } from '../functions/_lib/emails.js';
+import { EMAIL_TABLES, indexes, seal } from '../functions/_lib/emails.js';
+import { setMailPref } from '../functions/_lib/companeros-avisos.js';
+import { compose } from '../functions/_lib/mail.js';
 import { awardsOf, balance } from '../functions/_lib/awards.js';
 import { ensureReferences } from '../functions/_lib/references.js';
 import { meetTick } from '../functions/_lib/quedadas-avisos.js';
@@ -34,8 +36,8 @@ async function site() {
     cookies[id] = (await openSession(env.DB, { userId: id, credentialId: `c-${id}`, role: 'user' })).split(';')[0];
   }
   for (const id of ['ana', 'leo']) env.DB.sql.prepare("INSERT INTO ref_honors (uid, kind, created) VALUES (?, 'socio', '2026-01-01')").run(id);
-  const go = async (path, as, method = 'GET', body) => {
-    const r = await api({ env, params: { path: path.split('/').filter(Boolean) }, request: new Request(`${SITE}/api/quedadas/${path}`, { method, headers: { origin: SITE, ...(as ? { cookie: cookies[as] } : {}) }, body: body && JSON.stringify(body) }) });
+  const go = async (path, as, method = 'GET', body, query = '') => {
+    const r = await api({ env, params: { path: path.split('/').filter(Boolean) }, request: new Request(`${SITE}/api/quedadas/${path}${query}`, { method, headers: { origin: SITE, ...(as ? { cookie: cookies[as] } : {}) }, body: body && JSON.stringify(body) }) });
     return { s: r.status, j: await r.json() };
   };
   const bell = (id) => env.DB.sql.prepare('SELECT m.title FROM avisos a JOIN messages m ON m.id = a.mid WHERE a.cid = ? ORDER BY m.id').all(`u:${id}`).map((x) => x.title);
@@ -220,4 +222,48 @@ test('grupo de WhatsApp: el enlace solo lo recibe quien ha entrado, y solo lo ca
   assert.equal((await go('', 'pau')).j.me.group, url);
   for (const p of ['', 'proximas']) assert.doesNotMatch(JSON.stringify((await go(p)).j), /whatsapp/);
   await go('grupo', 'leo', 'PUT', { url: '' }); assert.equal((await go('', 'pau')).j.me.group, '');
+});
+test('añadir a alguien: quien convoca o el equipo; le llega a la campana y por email, si no lo ha quitado', async (t) => {
+  const { env, go, bell } = await site(), sql = env.DB.sql, mails = [];
+  Object.assign(env, { MAILJET_API_KEY: 'k', MAILJET_SECRET_KEY: 's', MAIL_FROM: 'info@packrafting.cat', EMAIL_SECRET: `1:${'x'.repeat(40)}` });
+  t.mock.method(globalThis, 'fetch', async (u, o) => { mails.push(JSON.parse(o.body).Messages[0]); return Response.json({ Messages: [{ Status: 'success' }] }); });
+  for (const id of ['ana', 'pau', 'eva']) sql.prepare('INSERT INTO auth_emails (user_id, enc, idx, created) VALUES (?, ?, ?, 1)').run(id, await seal(env, `${id}@example.org`, id), (await indexes(env, `${id}@example.org`))[0]);
+  const id = (await go('', 'ana', 'POST', { sid: 'rio-a', day: soon, time: '10:00', who: 'socios', level: 3, place: 'Bar del Puente' })).j.id;
+  const find = async (as, q) => (await go(`${id}/gente`, as, 'GET', undefined, `?q=${encodeURIComponent(q)}`)), names = (r) => r.j.list.map((p) => p.name);
+  // Permisos
+  assert.equal((await find(null, 'pau')).s, 401); assert.equal((await find('leo', 'pau')).s, 403);
+  assert.equal((await go(`${id}/gente`, 'eva', 'POST', { k: 1, name: 'PAU' })).s, 403);
+  // Búsqueda: sin ids; el nombre de la ficha, solo si es pública
+  const { ensureLinks } = await import('../functions/_lib/links.js'); await ensureLinks(env.DB);
+  sql.prepare("INSERT INTO companions_admin VALUES ('data', ?, '')").run(JSON.stringify({ companions: [{ id: 'f-pau', name: 'Páu Bordes', publish: true }, { id: 'f-eva', name: 'Eva Secreta', publish: false }] }));
+  sql.exec("INSERT INTO account_fichas VALUES ('pau', 'f-pau', 'team', ''), ('eva', 'f-eva', 'team', '')");
+  assert.deepEqual([names(await find('ana', 'p')), names(await find('ana', 'pau bor')), names(await find('ana', 'secreta')), names(await find('ana', 'ana'))], [[], ['PAU'], [], []]);
+  const r = (await find('ana', 'pau')).j; assert.equal(r.list[0].ficha, 'Páu Bordes'); assert.doesNotMatch(JSON.stringify(r), /"pau"|example/);
+  // Añadir: aunque sea solo para socios, ve el punto de encuentro y puede salirse
+  const pau = r.list[0];
+  assert.equal((await go(`${id}/gente`, 'ana', 'POST', { k: pau.k, name: 'EVA' })).s, 409, 'el nombre tiene que cuadrar');
+  assert.equal((await go(`${id}/gente`, 'ana', 'POST', pau)).s, 201);
+  assert.equal((await go(`${id}/gente`, 'ana', 'POST', pau)).s, 409, 'dos veces, no');
+  const seen = (await go('', 'pau')).j.list[0]; assert.deepEqual([seen.me.answer, seen.place], ['yes', 'Bar del Puente']);
+  assert.equal(bell('pau').at(-1), '🛶 Te han añadido a una quedada');
+  assert.deepEqual(mails.map((m) => m.To[0].Email), ['pau@example.org']);
+  assert.match(mails[0].TextPart, /ANA te ha añadido[\s\S]*Ésera · Campo - Silla[\s\S]*10:00\nNivel mínimo: grado III[\s\S]*\/quedadas\/\?q=/); assert.doesNotMatch(mails[0].TextPart, /Puente/);
+  assert.equal((await go(`${id}/ir`, 'pau', 'POST', { answer: 'maybe' })).s, 200, 'ya está dentro: puede cambiar lo suyo');
+  assert.equal((await go(`${id}/ir`, 'pau', 'DELETE')).s, 200);
+  // El equipo: también avisa a quien convoca, y el email quitado no sale
+  sql.prepare("UPDATE auth_users SET role = 'owner' WHERE id = 'leo'").run(); await setMailPref(env.DB, 'eva', false, 'es');
+  const eva = (await find('leo', 'eva')).j.list[0]; assert.equal(eva.ficha, 'Eva Secreta');
+  assert.equal((await go(`${id}/gente`, 'leo', 'POST', eva)).s, 201);
+  assert.ok(bell('eva').includes('🛶 Te han añadido a una quedada')); assert.ok(bell('ana').includes('🛶 LEO ha añadido a EVA')); assert.equal(mails.length, 1);
+  // A quien se ha dejado fuera solo puede volver a añadirla quien convoca
+  const k = (await go('', 'ana')).j.list[0].people.find((p) => p.name === 'EVA').k; await go(`${id}/fuera`, 'ana', 'POST', { who: k });
+  assert.deepEqual([names(await find('leo', 'eva')), names(await find('ana', 'eva'))], [[], ['EVA']]);
+  assert.equal((await go(`${id}/gente`, 'ana', 'POST', eva)).s, 201);
+  // Con un bloqueo no sale, y cancelada no admite a nadie
+  await go(`${id}/ir`, 'eva', 'DELETE'); sql.exec("INSERT INTO meet_blocks (uid, other, created) VALUES ('eva', 'ana', '')");
+  assert.deepEqual([names(await find('ana', 'eva')), names(await find('leo', 'eva'))], [[], []]); assert.equal((await go(`${id}/gente`, 'ana', 'POST', eva)).s, 409);
+  await go(`${id}/estado`, 'ana', 'POST', { status: 'cancelled' }); assert.equal((await find('ana', 'pau')).s, 409);
+});
+test('el email de «te han añadido», en los seis idiomas', () => {
+  for (const l of ['es', 'en', 'ca', 'fr', 'it', 'pl']) { const m = compose('meetadd', l, 'https://x.test/q', { name: '<b>Pau', prefs: 'https://x.test/mi', first: true, trips: [{ place: 'Ésera', day: '2027-01-09', time: '', who: '<i>Ana', level: 'III' }] }); assert.doesNotMatch(m.TextPart + m.HTMLPart + m.Subject, /undefined|\{[a-z]\}|<i>Ana<|<p><b>Pau/); }
 });

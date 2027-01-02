@@ -10,6 +10,8 @@
  *   POST   /api/quedadas/<id>/ir         { answer: 'yes' | 'maybe', ready?, car?, seats?, ride?, lend?, need? }
  *   DELETE /api/quedadas/<id>/ir         ya no voy
  *   POST   /api/quedadas/<id>/fuera      { who } (quien convoca): esta persona no puede venir
+ *   GET    /api/quedadas/<id>/gente?q=   (quien convoca o el equipo) a quién se puede añadir → { list: [{ k, name, ficha }] }
+ *   POST   /api/quedadas/<id>/gente      { k, name } (quien convoca o el equipo) añade a esa persona: le llega a la campana, por push y por email
  *   POST   /api/quedadas/<id>/asistencia { who: [] } (quien convoca, desde el día de la quedada)
  *   POST   /api/quedadas/ganas           { start, end, zone, note? } (socios)
  *   DELETE /api/quedadas/ganas/<id>
@@ -23,8 +25,8 @@ import { sectionFile } from '../../_lib/section-file.js';
 import { canRole, whoami } from '../../_lib/auth.js';
 import { signupOpen } from '../../_lib/accounts.js';
 import { isMember } from '../../_lib/references.js';
-import { EDIT, addWant, answer, attendance, blockPerson, blocksOf, createMeet, editMeet, ensureMeets, groupLink, meetById, pendingMeets, peopleOf, recentOf, setGroupLink, upcoming, wantsOf } from '../../_lib/quedadas.js';
-import { tellCame, tellChange, tellLead, tellMatch, tellNew, tellOut, tellReviewed, tellTeam } from '../../_lib/quedadas-avisos.js';
+import { EDIT, addPerson, addWant, answer, attendance, blockPerson, blocksOf, createMeet, editMeet, ensureMeets, findPeople, groupLink, meetById, pendingMeets, peopleOf, recentOf, setGroupLink, upcoming, wantsOf } from '../../_lib/quedadas.js';
+import { tellAdded, tellCame, tellChange, tellLead, tellMatch, tellNew, tellOut, tellReviewed, tellTeam } from '../../_lib/quedadas-avisos.js';
 import { RULES, plusDays, readAnswer, readMeet, readWant, todayIn } from '../../../public/js/quedadas-modelo.js';
 
 const json = (data, status = 200, cache = 'no-store') => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
@@ -148,13 +150,23 @@ export async function onRequest({ request, env, params, waitUntil }) {
         return json({ ok: true });
       }
       if (method !== 'POST') return fail('no encontrado', 404);
-      if (m.who === 'socios' && !member && !mine) return fail('Esta quedada es solo para socios.', 403);
+      if (m.who === 'socios' && !member && !mine && !(await peopleOf(db, [m.id]))[m.id].some((p) => p.uid === who.id && !p.out)) return fail('Esta quedada es solo para socios.', 403);
       const { a: ans, error } = readAnswer(mine ? { ...body, answer: 'yes', ready: true } : body, m);
       if (error) return fail(error);
       const r = await answer(db, m, who.id, ans, now);
       if (r.error) return fail(r.error, r.status);
       if (r.fresh && !mine) await later(tellLead(db, m, who.name || 'Alguien', ans.answer));
       return json({ ok: true });
+    }
+    if (b === 'gente') {
+      if (!mine && !mod) return fail('Solo puede hacerlo quien la convoca.', 403);
+      if (!live) return fail('Esta quedada ya no admite cambios.', 409);
+      if (method === 'GET') return json({ list: await findPeople(db, m, new URL(request.url).searchParams.get('q'), who.id, mod) });
+      if (method !== 'POST') return fail('no encontrado', 404);
+      const p = await addPerson(db, m, { k: Number(body.k), name: body.name }, who.id, mod, now);
+      if (p.error) return fail(p.error, p.status);
+      await later(tellAdded(db, env, m, p, who, new URL(request.url).origin));
+      return json({ ok: true }, 201);
     }
     if (!mine) return fail('Solo puede hacerlo quien la convoca.', 403);
     if (method !== 'POST') return fail('no encontrado', 404);
