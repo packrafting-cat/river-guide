@@ -140,6 +140,8 @@ export default [
   // Compartir
   ['Grupo de WhatsApp', 'WhatsApp group', 'Grup de WhatsApp', 'Groupe WhatsApp', 'Gruppo WhatsApp', 'Grupa WhatsApp'],
   ['Otro chat de WhatsApp', 'Another WhatsApp chat', 'Un altre xat de WhatsApp', 'Autre discussion WhatsApp', 'Altra chat di WhatsApp', 'Inny czat WhatsApp'],
+  ['WhatsApp con la imagen', 'WhatsApp with the image', 'WhatsApp amb la imatge', 'WhatsApp avec l’image', 'WhatsApp con l’immagine', 'WhatsApp z obrazem'],
+  ['Mensaje copiado: si no sale con la imagen, pégalo.', 'Message copied: if it doesn’t appear with the image, paste it.', 'Missatge copiat: si no surt amb la imatge, enganxa’l.', 'Message copié : s’il n’apparaît pas avec l’image, collez-le.', 'Messaggio copiato: se non compare con l’immagine, incollalo.', 'Skopiowano wiadomość: jeśli nie pojawi się z obrazem, wklej ją.'],
   ['Abrir Instagram', 'Open Instagram', 'Obre Instagram', 'Ouvrir Instagram', 'Apri Instagram', 'Otwórz Instagram'],
   ['Mensaje copiado: pégalo en el grupo.', 'Message copied: paste it into the group.', 'Missatge copiat: enganxa’l al grup.', 'Message copié : collez-le dans le groupe.', 'Messaggio copiato: incollalo nel gruppo.', 'Skopiowano wiadomość: wklej ją w grupie.'],
   ['Compartir la quedada', 'Share the meetup', 'Compartir la quedada', 'Partager la sortie', 'Condividi l’uscita', 'Udostępnij wypad'],
