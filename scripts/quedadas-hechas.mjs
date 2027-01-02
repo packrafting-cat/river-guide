@@ -4,6 +4,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { realImage } from '../public/js/config.js';
 
 const FAR = 250; // km en línea recta: más lejos de un día para otro, y sin nadie en común, son dos salidas
 /** Encuentros y pruebas con más gente, aunque en la hoja falten los nombres (primer día). Propuesta del 1/1/2027. */
@@ -36,7 +37,10 @@ export function groupOutings(list, posOf = () => null) {
   return out;
 }
 
-export function pastMeets({ calendar, expeditions, sections, people }) {
+/** Foto de la lista: la de la expedición o la portada del primer tramo que tenga. No es una foto de ese día. */
+const photoOf = (list, cover) => { const e = list.find((x) => x.im || cover(x.id)), u = e && (e.im || cover(e.id)); return u ? { im: u } : {}; };
+
+export function pastMeets({ calendar, expeditions, sections, people, cover = () => null }) {
   const at = new Map(sections.map((s) => [s.id, s.p])), nameOf = new Map(people.map((c) => [c.id, c.name]));
   // Una visita sin remar no es un descenso de nadie (cp: lo remaron los compañeros).
   const rows = calendar.filter((e) => e.n || e.cp), done = expeditions.filter((x) => x.status === 'hecha' && x.start && x.end);
@@ -55,12 +59,12 @@ export function pastMeets({ calendar, expeditions, sections, people }) {
     const more = Math.max(0, ...all.map((e) => e.po || 0));
     return { c: uniq(list.map((e) => e.c)), r: uniq(list.map((e) => e.r)), p: ids.map((id) => [id, nameOf.get(id)]), ...(more ? { more } : {}), t: [...seen.values()].map(({ f, ...t }) => ({ ...t, ...(f.length ? { f } : {}) })) };
   };
-  const out = [...trips].map(([x, list]) => ({ d: x.start, e: x.end, x: x.id, name: x.name, ...make(list, x.companions || []) }));
+  const out = [...trips].map(([x, list]) => ({ d: x.start, e: x.end, x: x.id, name: x.name, ...(x.image ? { im: x.image } : photoOf(list, cover)), ...make(list, x.companions || []) }));
   for (const g of groupOutings(rest, (e) => at.get(e.id))) {
     const crowd = CROWD.has(g[0].d);
     const m = make(g);
     if (!crowd && m.p.length + (m.more || 0) < 2) continue; // en solitario, o no se sabe si iba alguien más
-    out.push({ d: g[0].d, e: g.at(-1).d, ...m, ...(crowd ? { crowd: 1 } : {}) });
+    out.push({ d: g[0].d, e: g.at(-1).d, ...photoOf(g, cover), ...m, ...(crowd ? { crowd: 1 } : {}) });
   }
   return out.sort((a, b) => b.d.localeCompare(a.d) || b.e.localeCompare(a.e));
 }
@@ -68,7 +72,13 @@ export function pastMeets({ calendar, expeditions, sections, people }) {
 export async function writePastMeets(publicDir, writeIfChanged) {
   const read = (f) => readFile(path.join(publicDir, 'data', `${f}.json`), 'utf8').then(JSON.parse);
   const [calendar, expeditions, sections, people] = await Promise.all(['calendar', 'expediciones', 'index', 'companeros'].map(read));
-  const list = pastMeets({ calendar, expeditions, sections, people });
+  // Algún descenso llega sin la portada de su ficha (los aportados por otras personas): se mira en la ficha.
+  const covers = new Map();
+  for (const id of new Set(calendar.filter((e) => e.id && !e.im).map((e) => e.id))) {
+    const im = realImage((await read(`sections/${id}`).catch(() => null))?.image);
+    if (im) covers.set(id, /^https:\/\/lh3\.googleusercontent\.com\//.test(im) ? im.replace(/=[^/=]*$/, '') : im);
+  }
+  const list = pastMeets({ calendar, expeditions, sections, people, cover: (id) => covers.get(id) });
   // En texto: quien llama (index-pages.mjs) escribe tal cual lo que recibe, y con la lista dejaba el archivo vacío.
   await writeIfChanged(path.join(publicDir, 'data', 'quedadas-hechas.json'), JSON.stringify(list) + '\n');
   console.log(`Quedadas hechas: ${list.length} (${list.filter((m) => m.x).length} expediciones).`);
