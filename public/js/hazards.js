@@ -2,7 +2,7 @@
 import { enviar } from './humano.js?v=1';
 import { dataNote } from './aviso-datos.js?v=1';
 import { creditHtml, mountCredit, readCredit } from './credits.js?v=2';
-import { mountCommunityNotices } from './community-notices.js?v=2';
+import { mountCommunityNotices } from './community-notices.js?v=3';
 
 export const HAZARD = { tree: 'Árbol o tronco', weir: 'Presa o azud', siphon: 'Sifón', debris: 'Hierros, cables o restos', access: 'Acceso peligroso o cortado', other: 'Otro peligro' };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

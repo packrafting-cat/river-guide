@@ -1,5 +1,5 @@
 import { dataNote } from './aviso-datos.js?v=1';
-import { mountCommunityNotices } from './community-notices.js?v=2';
+import { mountCommunityNotices } from './community-notices.js?v=3';
 // Descensos de la ficha de un tramo: añade a la lista los aportados por la comunidad (ya revisados) y
 // abre el formulario «Añadir un descenso» (el de js/descenso-form.js).
 import { cid } from './comunidad.js?v=7';
